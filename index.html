@@ -107,7 +107,7 @@ menu.innerHTML=icon('M3 5h18M3 12h18M3 19h18')
 lens.innerHTML=icon('M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6')
 account.innerHTML=icon('M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0')+'Moje konto'
 const presets={'008672':'Turkusowy','1263bc':'Niebieski','5146bd':'Indygo','8541af':'Fioletowy','b12f75':'Różowy','ae342e':'Czerwony','bb530f':'Pomarańczowy','916500':'Bursztynowy','2b7838':'Zielony','425770':'Grafitowy'}
-const defaultColor='#008672'
+const defaultColor='#ae342e'
 const originalIcon=avatar.src
 function readPref(k){try{return localStorage.getItem('matma.'+k)}catch{return null}}
 function savePref(k,v){try{localStorage.setItem('matma.'+k,v)}catch{}}
@@ -161,7 +161,7 @@ function tint(hex,exact){
  const vars={ink,deep:'rgb('+shade(f*.57).join(',')+')',tone:hex}
  for(const [key,n] of Object.entries({wash:14,light:6,mid:28,soft:55}))vars[key]='rgb('+rgb.map(x=>Math.round(x*n/100+x*f*.05+255*(.95-n/100))).join(',')+')'
  for(const [key,v] of Object.entries(vars)){
- if(hex===defaultColor)style.removeProperty('--'+key)
+ if(hex==="#008672")style.removeProperty('--'+key)
  else style.setProperty('--'+key,v)
  }
  customColor.value=hex
@@ -180,7 +180,10 @@ for(const [code,name] of Object.entries(presets)){
 }
 let savedColor=defaultColor
 try{savedColor=localStorage.getItem('matma.theme')||defaultColor}catch{}
-tint(savedColor,readPref("background"))
+const previousDefault=!readPref('roseDefault') && savedColor==='#008672' && strength.value==='28' && readPref('background')==='#b8ddd8'
+if(previousDefault)tint(defaultColor)
+else tint(savedColor,readPref("background"))
+savePref('roseDefault','1')
 themeBtn.onclick=()=>palette.showModal()
 customColor.oninput=()=>tint(customColor.value)
 resetTheme.onclick=()=>{strength.value=28;tint(defaultColor)}
