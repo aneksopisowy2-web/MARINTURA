@@ -60,7 +60,7 @@ button.watch:hover{background:var(--edge,#e1efee)}
 <aside id=side></aside><main id=panel><section><nav id="sections" aria-label="Zestawy"><a href="#lekcje">Lekcje</a><a href="#pewniaki">Pewniaki maturalne</a></nav><div class=banner>
 <svg class=art viewBox="0 0 350 180" preserveAspectRatio="xMaxYMid meet" fill="none"><defs><pattern id=grid width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="var(--mid,#abdcd3)"/></pattern></defs><rect width="350" height="180" fill="url(#grid)"/><g stroke="var(--ink,#126058)" stroke-width="2" stroke-linejoin="round"><path fill="#fff" d="M55 108l56-29 56 29-56 31z"/><path fill="var(--soft,#72d8bc)" d="M55 108V50l56 30v59z"/><path fill="var(--tone,#18a58e)" d="M111 80l56-30v58l-56 31z"/><path fill="var(--light,#ecfff9)" d="M55 50l56-28 56 28-56 30z"/><path d="M111 22v57l56 29M111 79l-56 29" stroke-dasharray="4 5" opacity=".6"/><path d="M183 128h145M241 155V15"/><path d="M189 30Q241 234 306 23" stroke="var(--ink,#008673)" stroke-width="4"/><circle cx="241" cy="134" r="6" fill="#ffc65d"/></g><g fill="var(--ink,#155c55)" font-size="24" font-family="Georgia" font-style="italic"><text x="181" y="80">x²</text><text x="274" y="154">π</text></g><path d="M25 121l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM200 6l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#ffb745"/></svg>
 <h1 id=heading></h1><div class=stats id=stats></div></div><div id="catalog" hidden>Formuła 2023 · Poziom podstawowy · 100 zadań w 25 tematach.<a target="_blank" rel="noopener noreferrer" href="https://www.matemaks.pl/pewniaki-maturalne-formula-2023">Otwórz zestaw na stronie źródłowej ↗</a></div><div class=tabs id=tabs></div><div id=msg role=alert></div><div id=list></div></section></main>
-<dialog id="movie" aria-labelledby="movieTitle">
+<dialog id="mathDemo" style="width:min(97vw,1060px);max-width:97vw;padding:0;background:#090f1d;max-height:95dvh"><div style="text-align:right;padding:8px"><button style="color:white;background:#24334c" onclick="this.closest('dialog').close()">Zamknij ✕</button></div></dialog><dialog id="movie"  aria-labelledby="movieTitle">
 <div class="row"><h3 id="movieTitle"></h3><button type="button" onclick="document.getElementById('movie').close()">Zamknij ✕</button></div>
 <p id="movieNote"></p><div id="moviePlayer"></div>
 <div class="row" style="margin-top:16px"><a id="movieLink" target="_blank" rel="noopener noreferrer">Otwórz w YouTube ↗</a><a id="movieSource" target="_blank" rel="noopener noreferrer">Zadanie na Matemaksie ↗</a></div>
@@ -219,9 +219,364 @@ function watchTask(i){
  playerBox.replaceChildren(frame)
  movieDialog.showModal()
 }
+const animIds={5005:0,10903:1,147003:2}
+function originalAnimation(uid){
+const dialog=document.getElementById('mathDemo'),frame=document.createElement('iframe')
+frame.style='border:0;width:100%;display:block;height:70vh'
+frame.title='Animowane rozwiązanie'
+frame.allowFullscreen=true
+frame.srcdoc="<!doctype html><html lang=\"pl\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>MARINTURA · Matematyka w ruchu<\/title>\n<style>\n*{box-sizing:border-box}body{margin:0;background:#060a13;color:#f5f6fb;font:16px system-ui;--c:#59e1d3;--g:#ffcd70}main{max-width:970px;margin:auto;padding:3vh 16px}header,nav,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{font-weight:750;letter-spacing:3px;font-size:13px;color:var(--c);margin:14px 0 25px}header span{color:#92a1bb;font-weight:450;letter-spacing:0;border-left:1px solid #45516a;padding-left:14px}button{background:#121c30;border:1px solid #28364d;color:#ced9ee;border-radius:11px;padding:12px 16px;cursor:pointer;font:inherit}button:hover{border-color:var(--c)}button[aria-pressed=true]{color:var(--c);border-color:#347e80;background:#10292e}nav button{flex:1;white-space:nowrap}article{margin-top:16px;background:radial-gradient(ellipse at 42% 34%,#132339,#090f1d 75%);border:1px solid #26334b;border-radius:20px;overflow:hidden}section{padding:22px 26px 0}small{color:var(--g);font-weight:650;letter-spacing:1.6px}h1{font-size:clamp(18px,2.4vw,25px);font-weight:550;line-height:1.35;margin:9px 0 0}svg{display:block;width:100%;height:auto}aside{background:#101a2b;padding:18px 26px;min-height:110px;border-block:1px solid #27334a}#eq{font:clamp(21px,3vw,30px) Georgia,serif;color:var(--c)}#note{margin-top:8px;color:#c7d2e7;line-height:1.45}footer{padding:15px 24px}input{width:100%;accent-color:var(--c);cursor:pointer}#play{background:var(--c);color:#061722;min-width:110px;font-weight:650}time{font-variant-numeric:tabular-nums;color:#acbad2;font-size:14px}#rate{margin-left:auto}.embed header,.embed nav{display:none}.embed main{padding:0}.embed article{margin:0;border:none;border-radius:0}article:fullscreen{display:flex;flex-direction:column;justify-content:center}article:fullscreen svg{min-height:0;flex:1}\n@media(max-width:640px){nav,footer{gap:5px}button{font-size:13px;padding:10px 7px}section,aside,footer{padding:14px}main{padding:6px}#play{min-width:78px}time{font-size:12px}aside{min-height:137px}header{margin:10px 6px}small{font-size:11px}#note{font-size:15px}}\n<\/style>\n<body><main><header>◈ MARINTURA <span>Matematyka w ruchu<\/span><\/header>\n<nav><button>01 · Pole<\/button><button>02 · Prosta<\/button><button>03 · Tabela<\/button><\/nav>\n<article><section><small id=\"meta\"><\/small><h1><\/h1><\/section>\n<svg viewBox=\"0 0 760 355\" role=\"img\"><\/svg>\n<aside><div id=\"eq\"><\/div><div id=\"note\"><\/div><\/aside>\n<footer><input aria-label=\"Pozycja nagrania\" type=\"range\" min=\"0\" max=\"32\" step=\".01\" value=\"0\">\n<button id=\"play\">▶ Start<\/button><button id=\"restart\" aria-label=\"Od początku\">↺<\/button><time><\/time><button id=\"rate\">1×<\/button><button id=\"full\" aria-label=\"Pełny ekran\">⛶<\/button><\/footer><\/article><\/main>\n<script>\nconst $=s=>document.querySelector(s),svg=$('svg'),bar=$('input'),play=$('#play'),tabs=[...document.querySelectorAll('nav button')]\nconst C='#59e1d3',G='#ffcd70',W='#f1f5ff',M='#9baecb',P='#ff8699',B='#354862'\nconst lessons=[\n['50 · PDF 4','Który prostokąt o obwodzie 40 ma największe pole?',[\n['2x + 2y = 40','Każdy z dwóch boków występuje dwa razy. Po podzieleniu przez 2 dostajemy x + y = 20.'],\n['y = 20 − x','Gdy wydłużamy jeden bok, drugi skraca się o tyle samo. Obwód pozostaje równy 40.'],\n['P(x) = x(20 − x),   0 < x < 20','Pole to iloczyn boków. Na wykresie każdemu prostokątowi odpowiada jeden punkt.'],\n['P(x) = 100 − (x − 10)²','Po rozwinięciu obu wzorów otrzymujemy 20x − x². Kwadrat jest nieujemny, więc pole nie przekroczy 100.'],\n['x = y = 10,   P = 100','Dla x = 10 odejmujemy zero. Największe pole ma kwadrat o boku 10.']]],\n['09 · PDF 1c','Narysuj wykres funkcji f(x) = −2x + 3.',[\n['y = −2x + 3','Wykres funkcji liniowej jest prostą. Do jej narysowania wystarczą dwa różne punkty.'],\n['f(0) = −2 · 0 + 3 = 3','Podstawiamy zero. Punkt A = (0, 3) leży na osi pionowej.'],\n['Δx = 1,   Δy = −2','Współczynnik −2 pokazuje kierunek. Przesuwamy się o 1 w prawo i o 2 w dół.'],\n['f(1) = −2 · 1 + 3 = 1','Otrzymujemy B = (1, 1). Przez punkty A i B prowadzimy prostą w obu kierunkach.'],\n['f(2) = −4 + 3 = −1','Sprawdzamy punkt (2, −1). Leży na tej samej prostej, która opada wraz ze wzrostem x.']]],\n['47 · ZBIÓR 3','Ile tabel 4 × 4 mieści się w siatce 6 × 9?',[\n['6 wierszy · 9 kolumn','Liczymy wszystkie położenia tabeli, również te, które się nakładają. Każde określa jej lewy górny róg.'],\n['9 − 4 + 1 = 6','Przesuwamy tabelę w prawo. Ostatnie możliwe położenie zaczyna się w kolumnie 6 i kończy w kolumnie 9.'],\n['6 − 4 + 1 = 3','Przesuwamy tabelę w dół. Możemy zacząć w wierszu 1, 2 lub 3.'],\n['3 rzędy po 6 pozycji','Każda kropka oznacza jeden możliwy lewy górny róg. Dla każdego z trzech wierszy mamy sześć kolumn.'],\n['3 · 6 = 18','Każdy wybór rogu wyznacza dokładnie jedną tabelę 4 × 4. Łącznie jest 18 takich tabel.']]]]\nlet pos=0,mode=0,running=false,last=0,speed=1,out=''\nfunction ease(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}\nfunction line(x,y,u,v,c=B,w=1.5,d=''){out+='<line x1=\"'+x+'\" y1=\"'+y+'\" x2=\"'+u+'\" y2=\"'+v+'\" stroke=\"'+c+'\" stroke-width=\"'+w+'\" stroke-linecap=\"round\" stroke-dasharray=\"'+d+'\"/>'}\nfunction label(x,y,t,c=W,size=25){out+='<text x=\"'+x+'\" y=\"'+y+'\" fill=\"'+c+'\" font-family=\"Georgia,serif\" text-anchor=\"middle\" font-size=\"'+size+'\">'+t+'<\/text>'}\nfunction dot(x,y,c,r=6){out+='<circle cx=\"'+x+'\" cy=\"'+y+'\" r=\"'+2*r+'\" fill=\"'+c+'\" opacity=\".14\"/><circle cx=\"'+x+'\" cy=\"'+y+'\" r=\"'+r+'\" fill=\"'+c+'\"/>'}\nfunction rect(x,y,w,h){out+='<rect x=\"'+x+'\" y=\"'+y+'\" width=\"'+w+'\" height=\"'+h+'\" stroke=\"'+C+'\" stroke-width=\"3\" fill=\"'+C+'\" fill-opacity=\".12\"/>'}\nfunction scene(){\n out=''\n let t=pos,step=[0,5,11,18,26].filter(x=>x<=t).length-1, f=(a,b)=>ease((t-a)/(b-a)), [meta,title,steps]=lessons[mode]\n $('#meta').textContent='LEKCJA '+meta+'   /   KROK '+(step+1)+' Z 5'\n $('h1').textContent=title\n $('#eq').textContent=steps[step][0];$('#note').textContent=steps[step][1];svg.setAttribute('aria-label',steps[step][1])\n if(mode===0){\n let x=5+10*f(5,10)-12*f(11,17)+7*f(18,26),y=20-x,w=x*15,h=y*15,X=194-w/2,Y=172-h/2\n rect(X,Y,w,h);line(X,Y+h,X+w,Y+h,G,4)\n label(194,Y+h+29,'x = '+fmt(x),G);label(X-26,176,fmt(y),C,21)\n label(194,178,'y',C,22)\n for(let i=0;i<=4;i++){line(410,278-i*50,710,278-i*50);line(410+75*i,78,410+75*i,278)}\n line(410,278,727,278,M,2);line(410,278,410,55,M,2)\n label(410,38,'P',M);label(737,286,'x',M)\n for(let j of [0,10,20])label(410+j*15,307,j,M,22)\n label(383,85,100,M,21)\n for(let j=0;j<160;j++){let a=j/8,b=a+.125;line(410+a*15,278-2*a*(20-a),410+b*15,278-2*b*(20-b),j<160*f(10,16)?C:B,3)}\n let u=410+15*x,v=278-2*x*y\n line(u,v,u,278,G,2,'5 6');dot(u,v,G);label(560,43,'P = '+fmt(x*y),G,30)\n if(step===4){line(410,78,560,78,G,2,'5 6');dot(560,78,G,8)}\n }else if(mode===1){\n let X=x=>330+x*52,Y=y=>224-y*45\n for(let i=-5;i<=7;i++)line(X(i),20,X(i),326)\n for(let i=-2;i<=4;i++)line(40,Y(i),720,Y(i))\n line(40,Y(0),733,Y(0),M,2);line(X(0),335,X(0),12,M,2)\n label(742,215,'x');label(311,23,'y')\n for(let i=-4;i<=6;i++)if(i)label(X(i),248,i,M,20)\n for(let i=-2;i<=4;i++)label(308,Y(i)+7,i,M,20)\n label(575,67,'y = −2x + 3',C,32)\n if(t>=5){dot(X(0),Y(3),G,7*f(5,6));label(238,76,'A (0, 3)',G)}\n if(t>=11){line(330,89,330+52*f(11,13),89,G,4);label(356,72,'+1',G,19)}\n if(t>=13){line(382,89,382,89+90*f(13,16),P,4);label(405,141,'−2',P,21)}\n if(t>=16){dot(382,179,G);label(455,184,'B (1, 1)',G)}\n if(t>=18){let a=-.8*f(20,25),b=f(18,20)+1.6*f(20,25);line(X(a),Y(3-2*a),X(b),Y(3-2*b),C,4);dot(330,89,G);dot(382,179,G)}\n if(t>=26){dot(434,269,P,7*f(26,27));label(506,297,'(2, −1)',P)}\n }else{\n let a=113,b=47,d=45\n for(let i=0;i<=9;i++){line(a+i*d,b,a+i*d,b+6*d,M);if(i<9)label(a+(i+.5)*d,33,i+1,i<6?G:M,21)}\n for(let i=0;i<=6;i++){line(a,b+i*d,a+9*d,b+i*d,M);if(i<6)label(86,b+(i+.5)*d+8,i+1,i<3?G:M,22)}\n let move=(start,n,interval)=>Array.from({length:n},(_,i)=>f(start+i*interval,start+i*interval+interval*.6)).reduce((x,y)=>x+y,0)\n let x=move(5,5,1.15),y=move(11,2,2.5),n=0\n if(t>=18){let u=Math.min(17,(t-18)*2.3),j=Math.floor(u),p=ease(u-j),col=i=>Math.floor(i/6)%2?i%6:5-i%6\n x=col(j)*(1-p)+col(j+1)*p;y=2-Math.floor(j/6)-p*(j%6===5);n=j+1}\n rect(a+x*d,b+y*d,4*d,4*d)\n for(let i=0;i<n;i++)dot(a+d*(Math.floor(i/6)%2?i%6:5-i%6),b+d*(2-Math.floor(i/6)),G,5)\n dot(a+x*d,b+y*d,G,7)\n label(628,154,step<3?'4 × 4':n,C,48);label(628,192,step<3?'rozmiar':'z 18 pozycji',M,22)\n }\n svg.innerHTML=out;bar.value=t;$('time').textContent='0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:32'\n play.textContent=running?'Ⅱ Pauza':pos>=32?'↻ Powtórz':'▶ Start'\n}\nfunction fmt(v){return String(Math.round(v*10)/10).replace('.',',')}\nfunction tick(now){if(running){pos=Math.min(32,pos+Math.max(0,now-last)*speed/1000);if(pos>=32)running=false;scene()}last=now;requestAnimationFrame(tick)}\nfunction choose(i){mode=i;pos=0;running=true;last=performance.now();tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));scene()}\ntabs.forEach((b,j)=>b.onclick=()=>choose(j))\nplay.onclick=()=>{if(pos>=32)pos=0;running=!running;last=performance.now();scene()}\n$('#restart').onclick=()=>choose(mode)\nbar.oninput=()=>{running=false;pos=+bar.value;scene()}\n$('#rate').onclick=e=>{speed=speed===1?1.5:speed===1.5?2:speed===2?.75:1;e.target.textContent=speed+'×'}\n$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('article').requestFullscreen()\nif(!$('article').requestFullscreen)$('#full').hidden=true\ndocument.onvisibilitychange=()=>{if(document.hidden){running=false;scene()}}\nif(window!==parent)document.body.className='embed'\nchoose(Number(document.body.dataset.mode)||0);requestAnimationFrame(tick)\n<\/script><\/html>\n".replace('<body>','<body data-mode="'+animIds[uid]+'">')
+frame.onload=()=>{frame.style.height=frame.contentDocument.querySelector('main').offsetHeight+4+'px'}
+dialog.onclose=()=>frame.remove()
+dialog.append(frame)
+dialog.showModal()
+}
+function makePlayer(doc,q,title){
+const $=s=>doc.querySelector(s),id=q.uid,L=q.lesson,win=doc.defaultView
+const methods=[
+'',
+'Wspólna podstawa|aᵐ · aⁿ = aᵐ⁺ⁿ  •  (aᵐ)ⁿ = aᵐⁿ',
+'Definicja logarytmu|logₐ b = c   ⇔   aᶜ = b',
+'Odległość od zera||u| = u dla u ≥ 0, inaczej −u',
+'Procent liczby|p% z a = (p / 100) · a',
+'Skrócone mnożenie|(a ± b)² = a² ± 2ab + b²',
+'Podzielność|n = k · d + r,   0 ≤ r < d',
+'Jak czytać funkcję|Argument x  →  jedna wartość f(x)',
+'Odczyt wykresu|Oś pozioma — argumenty, pionowa — wartości',
+'Prosta|y = ax + b,   f(0) = b',
+'Nierówność|Dzielenie przez ujemną liczbę odwraca znak nierówności.',
+'Układ równań|Wspólne rozwiązanie spełnia oba równania.',
+'Model matematyczny|Jedna niewiadoma dla każdej szukanej wielkości.',
+'Funkcja kwadratowa|f(x) = ax² + bx + c,   Δ = b² − 4ac',
+'Wierzchołek paraboli|f(x) = a(x − p)² + q,   W = (p, q)',
+'Ekstrema na przedziale|Sprawdź oba końce oraz wierzchołek, jeśli należy do przedziału.',
+'Znak trójmianu|Nad osią OX wartości są dodatnie, pod osią ujemne.',
+'Wielomiany|Łączymy wyrazy przy tych samych potęgach x.',
+'Zerowanie iloczynu|A · B = 0   ⇔   A = 0 lub B = 0',
+'Warunki na mianownik|Ułamek A / B istnieje tylko dla B ≠ 0.',
+'Dziedzina równania|Wykluczamy zera mianowników przed mnożeniem.',
+'Odwrotna proporcjonalność|y = a / x   ⇒   xy = a,   x ≠ 0',
+'Przesunięcie o wektor (p, q)|g(x) = f(x − p) + q',
+'Zbiór rozwiązań|Tożsamość zachodzi w całej dziedzinie. Sprzeczność nie ma rozwiązań.',
+'Zmiana wykładnicza|aˣ⁺¹ = a · aˣ',
+'Logarytm|logₐ x = y   ⇔   x = aʸ,   x > 0',
+'Ciąg arytmetyczny|aₙ = a₁ + (n − 1)r',
+'Ciąg geometryczny|aₙ₊₁ = q · aₙ',
+'Numer wyrazu|a₁  →  a₂  →  a₃  →  …  →  aₙ',
+'Kolejne wyrazy|Stała różnica r lub stały mnożnik q',
+'Jedynka trygonometryczna|sin² α + cos² α = 1',
+'Punkt na ramieniu kąta|sin α = y / r,   cos α = x / r,   r = √(x² + y²)',
+'Trójkąt i kąt między bokami|P = ½ab sin γ,   c² = a² + b² − 2ab cos γ',
+'Podstawa i wysokość|P trójkąta = ½ah,   P równoległoboku = ah',
+'Skala podobieństwa|Długości mnożymy przez k, pola przez k².',
+'Kąty oparte na tym samym łuku|Kąt środkowy jest dwa razy większy od wpisanego.',
+'Okrąg i koło|d = 2r,   obwód = 2πr,   pole = πr²',
+'Geometria płaska|Suma kątów wewnętrznych trójkąta wynosi 180°.',
+'Współrzędne punktów|Długość odcinka = √((Δx)² + (Δy)²)',
+'Równanie prostej|Dla x₁ ≠ x₂ mamy a = (y₂ − y₁) / (x₂ − x₁).',
+'Środek (a, b) i promień r|(x − a)² + (y − b)² = r²',
+'Symetria osiowa|Punkt i jego obraz leżą w tej samej odległości od osi.',
+'Graniastosłup|V = Pₚ · H,   P całkowite = 2Pₚ + P boczne',
+'Ostrosłup|V = ⅓ Pₚ · H',
+'Walec|V = πr²h,   P boczne = 2πrh',
+'Stożek|V = ⅓πr²h,   l² = r² + h²',
+'Kula|V = ⁴⁄₃πr³,   P = 4πr²',
+'Reguła mnożenia|Dla m wyborów i n kontynuacji każdego z nich mamy m · n możliwości.',
+'Wyniki jednakowo prawdopodobne|P(A) = liczba wyników sprzyjających / liczba wszystkich wyników',
+'Średnia i mediana|Średnia to suma podzielona przez liczebność. Medianę odczytujemy po uporządkowaniu.',
+'Wierzchołek funkcji kwadratowej|x₀ = −b / (2a). Sprawdzamy, czy x₀ należy do dziedziny.'
+]
+let rule=methods[L],p=q.prompt
+if(L===1&&p.includes('√'))rule='Pierwiastki|√(a²b) = |a|√b   dla b ≥ 0'
+if(L===1&&p.includes('∛'))rule='Trzeci pierwiastek|∛(a³) = a'
+if(L===3&&p.includes('Rozwiąż'))rule='Odległość|Dla r ≥ 0 równanie |u| = r oznacza u = r lub u = −r.'
+if(L===5&&p.includes(')('))rule='Różnica kwadratów|(a − b)(a + b) = a² − b²'
+if(L===6&&/nierów|≥|≤|&gt;|&lt;/.test(p))rule='Dowód nierówności|Kwadrat liczby rzeczywistej jest nieujemny.'
+if(L===26&&/sum|Sₙ/i.test(p))rule='Suma ciągu arytmetycznego|Sₙ = n(a₁ + aₙ) / 2'
+if(L===27&&/kolejn|trzywyraz|geometryczn[ye] \(/i.test(p))rule='Trzy kolejne wyrazy|b² = a · c'
+if(L===38&&/środek/i.test(p))rule='Środek odcinka|S = ((x₁ + x₂)/2, (y₁ + y₂)/2)'
+if((L===42||L===43)&&/krawędzi|wierzchołków|liczbę ścian/.test(p)&&!/objęto|pole|przekątn/i.test(p))rule=L===42?'Podstawa o n bokach|2n wierzchołków, 3n krawędzi, n + 2 ściany':'Podstawa o n bokach|n + 1 wierzchołków, 2n krawędzi, n + 1 ścian'
+if(L===42&&p.includes('sześcianu'))rule='Sześcian|d = a√3,   P = 6a²,   V = a³'
+const custom={
+1071:'2⁵ · 2⁷ = 2⁵⁺⁷',1072:'5¹³ · 5²² = 5¹³⁺²²',1073:'3¹³ / 3⁷ = 3¹³⁻⁷',1075:'(3⁵)⁷ = 3⁵·⁷',1077:'3³ + 3³ + 3³ = 3 · 3³ = 3⁴;27³ = (3³)³ = 3⁹',
+1082:'⁷√8 = (2³)¹ᐟ⁷ = 2³ᐟ⁷;Mnożymy przez 2⁵, więc dodajemy wykładniki.',
+1084:'∛16 = 2⁴ᐟ³,   (1/2)⁻⁵ = 2⁵',1086:'98 = 49 · 2;√98 − 5√2 = (7 − 5)√2',1092:'625 = 5⁴,   125 = 5³;∛(125⁷) = 5⁷',
+1109:'x + 4 = 7   lub   x + 4 = −7',1110:'x − 4 = 5   lub   x − 4 = −5',1111:'Odległość od −2 nie może wynosić −1.',1112:'5x − 2 = 8   lub   5x − 2 = −8',1113:'3 − 2x = 6   lub   3 − 2x = −6',1114:'Tylko zero jest oddalone od zera o 0.;2x + 1 = 0',1117:'x − 5 = ±7, więc x₁ = −2, x₂ = 12.',
+1121:'10% = 10 / 100 = 0,1',1122:'0,2 · x = 40',1123:'Porównujemy część z całością, więc dzielimy 3 przez 7.',1124:'a = 0,2b,   1 / 0,2 = 5',1125:'a = b / 5, więc b = 5a.',2801:'Podstawiamy n = 10. Wykładnik to 10 − 3 = 7.',3303:'d² = a² + a² = 2a²;d² = (6√3)² = 36 · 3',
+4201:'d² = 3a², więc a² = 36 / 3 = 12.;a = 2√3,   V = (2√3)³',4202:'6a² = 96, więc a = 4.;Przekątna ściany to przeciwprostokątna trójkąta o przyprostokątnych 4 i 4.',4209:'n(n + 2) = n² + 2n;(n² + 2n)(n + 4) = n³ + 6n² + 8n',
+11001:'2x + 3 − 3 < 7 − 3;2x < 4',11002:'−3x − 2x ≤ 2 − 1;−5x ≤ 1',
+4901:'7 · 4 = 28,   1 + 5 + 3 + 7 + 8 + 2 = 26',4902:'7 · 4 = 28,   1 + 5 + 3 + 7 + 8 + 2 = 26',
+5001:'Największy zysk uzyskamy, gdy (x − 2)² = 0.',5002:'Z(x) = −3x² + 42x + 360',5003:'Z(x) = −3x² + 42x + 360'
+}
+if([4102,4105,141003].includes(id))rule='Symetria względem początku układu|(x, y) → (−x, −y)'
+if([4302,4303,143007,4203].includes(id))rule=L===42?'Podstawa o n bokach|2n wierzchołków, 3n krawędzi, n + 2 ściany':'Podstawa o n bokach|n + 1 wierzchołków, 2n krawędzi, n + 1 ścian'
+if(id===4906)rule='Średnia ważona|Sumę iloczynów ocen i wag dzielimy przez sumę wag.'
+if(id===5007)rule='Najkrótsza przekątna|d² = x² + y². Minimum d² daje również minimum d.'
+if([4811,148008].includes(id))rule='Zdarzenie przeciwne|P(A) = 1 − P(A′)'
+if(id===111008)rule='Dwie przecinające się proste|Kąty przyległe sumują się do 180°.'
+if(id===11003)rule='Część wspólna|Szukana liczba musi spełniać obie nierówności.'
+if(id===4307)rule='Czworościan foremny|Cztery ściany są przystającymi trójkątami równobocznymi.'
+if(id===4209)rule='Objętość prostopadłościanu|V = a · b · c'
+if(id===1073)rule='Iloraz potęg|aᵐ / aⁿ = aᵐ⁻ⁿ,   a ≠ 0'
+if(L===6&&id<=10608)rule='Zapis liczby całkowitej|n = d · k + r,   k ∈ ℤ,   0 ≤ r < d'
+const split=rule.indexOf('|'),text=h=>{let e=doc.createElement('div');e.innerHTML=h;return e.textContent.trim()}
+const diagrams=[],extract=h=>h.replace(/<svg\b[\s\S]*?<\/svg>/gi,x=>{diagrams.push(x);return ''})
+let problem=extract(p),initial=diagrams.length,explain=extract(q.explanation)
+if(q.parts)problem+=q.parts.map(a=>'<div class="part">'+extract(a[0])+(a[1].length>2?'<div class="choices">'+a[1].map((o,i)=>'<div>'+(a[3]||'ABCDEF')[i]+'. '+o+'</div>').join('')+'</div>':'')+'</div>').join('')
+let answer=typeof q.answer==='number'?'<strong>'+(q.letters||'ABCDEF')[q.answer]+'.</strong> '+q.options[q.answer]:q.answer==='BE'?'B. '+q.options[1]+'<br>E. '+q.options[4]:q.answer
+if(q.options.length&&(/wybierz|wskaż|który|które|która|rysun|odpowied|spośród|poniższ/i.test(problem)||!text(problem).match(/[?]|oblicz|wyznacz/i)))problem+='<div class="choices">'+q.options.map((o,i)=>'<div>'+(q.letters||'ABCDEF')[i]+'. '+o+'</div>').join('')+'</div>'
+let steps=[]
+function add(name,html){if(text(html)||html.includes('<svg'))steps.push({name,html})}
+add('Zadanie',problem)
+add(rule.slice(0,split),rule.slice(split+1))
+if(custom[id])custom[id].split(';').forEach(x=>add('Przekształcenie',x))
+let pieces=explain.replace(/<br\s*\/?>/gi,'\n').split(/\n|(?<=[.!?])\s+(?=[A-ZĄĆŁŃŚŻŹÓ0-9Δ−(])/)
+for(let s of pieces){
+ if(!s.trim())continue
+ if(s.length<100&&!s.includes('<')&&s.split(' = ').length>=3&& !/więc|oraz|czyli|stąd|dla |mamy/i.test(s)){
+ let arr=s.split(' = ')
+ if(arr[0].length<40&&arr.every(x=>x.length<50)&&!s.includes(', ')){
+ for(let i=1;i<arr.length;i++)add('Obliczenia',arr.slice(0,i+1).join(' = '))
+ continue
+ }}
+ add(/=|≤|≥|≈/.test(s)?'Obliczenia':'Uzasadnienie',s)
+}
+add('Odpowiedź',answer)
+const card=$('#card'),art=$('#art'),track=$('input'),run=$('#run'),stamp=$('time')
+$('#tag').textContent='MARINTURA   /   '+String(L).padStart(2,'0')+'   ·   '+q.source+' '+q.label
+$('#topic').textContent=title
+let duration=0
+steps.forEach((s,i)=>{s.start=duration;s.len=Math.min(36,Math.max(i===0?5:3.7,2.4+text(s.html).length/13+(s.html.includes('<svg')?4:0)));duration+=s.len})
+track.max=duration
+let at=0,idx=-1,speed=1,playing=true,last=win.performance.now(),raf,visual=null
+const buttons=steps.map((s,i)=>{const b=doc.createElement('button');b.title=s.name;b.setAttribute('aria-label',(i+1)+' · '+s.name);b.onclick=()=>jump(i);$('#ticks').append(b);return b})
+function jump(i){at=steps[Math.max(0,Math.min(steps.length-1,i))].start;playing=false;paint()}
+function clock(x){return Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')}
+function paint(){
+ let j=steps.findLastIndex(s=>at>=s.start),s=steps[j],u=(at-s.start)/s.len
+ if(j!==idx){
+ idx=j;let end=j===steps.length-1
+ $('#phase').textContent=(j+1)+' / '+steps.length+'    '+s.name
+ buttons.forEach((b,k)=>b.className=k===j?'now':k<j?'past':'')
+ card.innerHTML='<div id="ink">'+s.html+'</div>'
+ card.className=end?'answer':j===0?'task':text(s.html).length<54?'math':''
+ $('#previous').innerHTML=j>1&&text(steps[j-1].html).length<110?steps[j-1].html:''
+ $('#prev').disabled=!j;$('#next').disabled=end
+ visual=illustrate(j)
+ $('#board').scrollTop=0
+ }
+ const a=playing?Math.min(1,u*s.len/0.55):1
+ $('#ink').style.opacity=.35+.65*a
+ $('#ink').style.transform='translateY('+8*(1-a)+'px)'
+ $('#ink').style.clipPath='inset(0 '+(100*(1-a)**3)+'% 0 0)'
+ if(visual)visual(playing?u:1,at/duration)
+ track.value=at;stamp.textContent=clock(at)+' / '+clock(duration)
+ run.textContent=at>=duration?'↻ Powtórz':playing?'Ⅱ Pauza':'▶ Start'
+}
+function loop(t){if(playing){at=Math.min(duration,at+Math.min(.1,Math.max(0,t-last)/1000)*speed);if(at>=duration)playing=false;paint()}last=t;raf=win.requestAnimationFrame(loop)}
+run.onclick=()=>{if(at>=duration)at=0;playing=!playing;paint()}
+track.oninput=()=>{at=+track.value;playing=false;paint()}
+$('#next').onclick=()=>jump(idx+1);$('#prev').onclick=()=>jump(idx-1)
+$('#speed').onclick=e=>{speed=speed===1?1.5:speed===1.5?2:speed===2?.75:1;e.target.textContent=speed+'×'}
+$('#read').onclick=()=>{playing=false;paint();$('#script').innerHTML=steps.map(s=>'<h3>'+s.name+'</h3>'+s.html).join('');$('#notes').showModal();$('#notes').scrollTop=0}
+$('#back').onclick=()=>$('#notes').close()
+if(!doc.documentElement.requestFullscreen)$('#full').hidden=true
+$('#full').onclick=()=>doc.fullscreenElement?doc.exitFullscreen():doc.documentElement.requestFullscreen()
+doc.onvisibilitychange=()=>{if(doc.hidden){playing=false;paint()}}
+doc.onkeydown=e=>{if($('#notes').open||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')jump(idx+1);if(e.key==='ArrowLeft')jump(idx-1);if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();run.click()}}
+function illustrate(j){
+ art.innerHTML=''
+ const C='#5fe5d6',G='#ffd17c',P='#ff849e',B='#39516b',W='#edf5ff',M='#9ab4cc'
+ let out=''
+ const line=(x,y,a,b,c=B,w=2,d='')=>out+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+d+'"/>'
+ const dot=(x,y,c=C,r=5)=>out+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+ const label=(x,y,t,c=W,n=20)=>out+='<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-family="Georgia,serif" font-size="'+n+'">'+String(t).replaceAll('&','&amp;').replaceAll('<','&lt;')+'</text>'
+ const oval=(x,y,a,b,c=C)=>out+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="none" stroke="'+c+'" stroke-width="2.5"/>'
+ const smooth=x=>{x=Math.max(0,Math.min(x,1));return x*x*(3-2*x)}
+ const render=fn=>{let lastFrame=-1;return(u,t)=>{let tick=Math.floor(t*duration*25);if(lastFrame===tick)return;lastFrame=tick;out='';fn(smooth(Math.min(1,t/.78)),u);art.innerHTML='<svg viewBox="0 0 430 255" width="100%" aria-hidden="true">'+out+'</svg>'}}
+ const rays={11001:['2',-1],11002:['−1/5',1,true],11004:['1/3',1],11005:['−27/13',-1,true],11006:['2',1],11007:['3,5',1,true],110001:['−5/3',1],110008:['3/8',1]}
+ if(rays[id]&&j>0)return render(t=>{
+ let [x,dir,closed]=rays[id];line(26,128,406,128,M);line(395,121,406,128,M);line(395,135,406,128,M)
+ for(let i=0;i<11;i++)line(215+(i-5)*34,123,215+(i-5)*34,133,M)
+ line(215,128,215+dir*173*t,128,C,6);dot(215,128,C,8);if(!closed)dot(215,128,'#0c1727',5)
+ label(215,164,x,G,25);label(215,70,'x '+(dir>0?closed?'≥':'>':closed?'≤':'<')+' '+x,C,27)
+ })
+ if(diagrams.length&&(initial||j>0)){
+ art.innerHTML='<div id="drawing">'+diagrams.slice(j&&diagrams.length>initial?initial:0,j&&diagrams.length>initial?undefined:initial||undefined).join('')+'</div>'
+ const paths=[...art.querySelectorAll('path,line,polyline,polygon,circle,ellipse')].filter(e=>e.getAttribute('stroke')&&!e.getAttribute('stroke-dasharray')&&e.getTotalLength()>18&&e.getTotalLength()<1800)
+ const lens=paths.map(el=>el.getTotalLength())
+ return(u,t)=>paths.forEach((e,i)=>{e.style.strokeDasharray=lens[i]+'px';e.style.strokeDashoffset=lens[i]*(1-smooth((initial?t*duration/3:u*1.6)-.4*i/paths.length))+'px'})
+ }
+ if(id>=1097&&id<=1114)return render(t=>{
+ const expr=[5,-5,Math.sqrt(2),-Math.sqrt(2),0,1+Math.sqrt(5),-1-Math.sqrt(5),3-Math.sqrt(5),2-Math.sqrt(5),Math.PI-3,2*Math.PI-7,Math.sqrt(17)-1-Math.PI][id-1097]
+ let [a,b]=({1109:[-4,7],1110:[4,5],1111:[-2,-1],1112:[.4,1.6],1113:[1.5,3],1114:[-.5,0]})[id]||[0,Math.abs(expr)]
+ let scale=160/Math.max(1,b),fmt=x=>String(+x.toFixed(3)).replace('.',',')
+ line(18,132,410,132,M);label(215,170,fmt(a),W)
+ dot(215,132,G);if(b<0){label(215,78,'|x + 2| ≥ 0',P,28);return}
+ for(let dir of id<1109?[Math.sign(expr)]:b===0?[0]:[-1,1]){
+ let px=215+dir*b*scale*t
+ line(215,132,px,132,C,5);dot(px,132,C)
+ if(t>.85&&b>0)label(px,108,(id<1109&&expr%1?'≈ ':'')+fmt(a+dir*b),C)
+ }
+ label(215,52,id<1109?'Odległość od 0':'Środek i odległość',G,23)
+ })
+ if(id===148008||id===148009||id===4801)return render(t=>{
+ let count=0,N=id===4801?8:6,H=N===8?7:6
+ for(let x=1;x<=N;x++)for(let y=1;y<=H;y++){
+ let yes=id===148008?x===5||y===5:id===148009?x*y===12:[2,3,5,7].includes(y)&&[2,4,8].includes(x)
+ let hot=yes&&(y-1)*N+x<=Math.round(t*N*H)
+ if(hot)count++
+ if(y===1)label(29+x*29,25,id===4801?x+9:x,M,17)
+ if(x===1)label(26,35+y*27,y,M,17)
+ dot(29+x*29,30+y*27,hot?C:B,hot?10:7)
+ }
+ label(339,125,count+' / '+(N*H),G,28);label(339,151,'sprzyjające',M,16)
+ })
+ const bars={4901:[1,2,2,3,5,7,8],4902:[1,2,2,3,5,7,8],4903:[2,4,6,4],4904:[250,125,82,410,458,180,336],4905:[6,6,9,8,11],4906:[3,3,3,4,4,4,5,5,5],4912:[3,6,10,8,3,2],4913:[3,12,6,9],2601:[2,9,16,23],2603:[5,6.5,8],2606:[5,8,11,14,17,20,23],2701:[.5,2,8,32],2702:[.6,3,15,75,375],2707:[4,2,1,.5,.25],128004:[7,13,7,13,7,13,7,13]}
+ if(bars[id]&&j>0)return render(t=>{
+ let vals=bars[id],w=376/vals.length
+ line(19,206,410,206)
+ vals.forEach((v,i)=>{let x=27+w*(i+.5),h=v/Math.max(...vals)*146*smooth(t*2-i/vals.length)
+ line(x,205,x,205-h,i===3&&id===4901||v===2&&id===4902?G:C,Math.min(18,w*.45))
+ if(t*2>i/vals.length)label(x,185-h,String(v).replace('.',','),W,18)
+ label(x,235,id===4912?(i+1)*5+'′':id===4913?i+1:'',M,17)})
+ })
+ if(L===50&&id!==5005){
+ const [a,b,c,lo,hi,x0]=({5001:[-1,4,3,0,5,2],5002:[-3,42,360,0,20,7],5003:[-3,42,360,1,6,6],5004:[-10,70,600,0,8,4],5006:[-4/3,4,0,0,3,1.5],5007:[1.25,-4,16,0,4,1.6],5008:[-1,6,40,-4,10,3],5009:[-6,16,0,0,2,4/3],150002:[-5,280,9600,0,80,28],150004:[-.5,50,0,0,100,50],150006:[-1.5,300,0,0,200,100]})[id]
+ return render(t=>{
+ const f=x=>a*x*x+b*x+c,X=x=>46+(x-lo)*350/(hi-lo),mn=Math.min(f(lo),f(hi),f(x0)),mx=Math.max(f(lo),f(hi),f(x0)),Y=x=>201-140*(f(x)-mn)/(mx-mn),x=lo+(x0-lo)*t
+ line(45,28,45,208,M);line(45,208,405,208,M)
+ for(let n=0;n<70;n++){let l=lo+(hi-lo)*n/70,r=l+(hi-lo)/70;line(X(l),Y(l),X(r),Y(r),n/70<t?C:B,3)}
+ if(id===5004)for(let k=0;k<=8;k++)dot(X(k),Y(k),k===3||k===4?G:M)
+ line(X(x),Y(x),X(x),208,G,2,'4 5');dot(X(x),Y(x),G,7)
+ label(Math.max(66,Math.min(360,X(x))),236,(id===5006?'h':id===5008?'m':'x')+' = '+(t===1&&id===5009?'4/3':String(+x.toFixed(2)).replace('.',',')),G)
+ label(216,26,id===5007?'Kwadrat przekątnej':id===5008?'Nachylenie':id===150002?'Przychód':id<=5004?'Zysk':'Pole',M,19)
+ })
+ }
+ if(L>=42&&L<=46)return render(t=>{
+ let a=70*t
+ if(L===46){
+ let h=id===4601?7/9:id===4602?.8:0,r=91,y=127-r*h*t,w=Math.sqrt(r*r-(y-127)**2)
+ oval(215,127,r,r);oval(215,y,w,14,M);line(215,127,215+w,y,G,3);line(215,127,215,y,P,3);dot(215,127,G);label(215+w/2,120-(127-y)/2,'R',G)
+ if(h){line(215,y,215+w,y,C,3);label(198,(y+127)/2,'d',P);label(215+w/2,y-14,'r',C)}
+ }else if(L===45||L===44){
+ const cone=L===45,r=80,h=153
+ oval(215,205,r,18);if(!cone)oval(215,52,r,18)
+ for(let d of [-1,1])line(215+r*d,205,215+(cone?0:r*d),52,C,3)
+ line(215,205,215,205-h*t,G,3,'5 4');line(215,205,215+r*t,205,P,4)
+ label(196,133,'h',G);label(254,198,'r',P);if(cone)label(275,120,'l',C)
+ if(id===4401||id===4402)line(135,205,295,52,P,2)
+ }else{
+ let n=id===4307?3:/sześciokąt/.test(p)?6:/trójkąt/.test(p)?3:4,py=L===43
+ let pts=Array.from({length:n},(_,i)=>{let v=2*Math.PI*i/n+.48+.42*t;return [215+121*Math.cos(v),178+42*Math.sin(v)]})
+ pts.forEach(([x,y],i)=>{let [u,v]=pts[(i+1)%n];line(x,y,u,v,C,3);line(x,y,py?215:x,py?33:y-108,M,2);if(!py)line(x,y-108,u,v-108,C,3)})
+ if(id===4201)line(...pts[0],pts[2][0],pts[2][1]-108,G,3)
+ else if(id===4202)line(...pts[0],...pts[2],G,3)
+ else {line(215,178,215,py?33:70,G,2,'5 5');label(231,126,'H',G)}
+ }
+ label(215,248,'schemat',M,15)
+ })
+ if([30,31,32].includes(L))return render(t=>{
+ let sign=L===31?-1:1,ang=(L===31?2.16:.91)*(.4+.6*t),x=204+96*Math.cos(ang),y=126-96*Math.sin(ang)
+ if(L===31)oval(204,126,96,96,B)
+ line(54,126,371,126,M);line(204,23,204,229,M)
+ line(204,126,x,y,W,3);line(x,y,x,126,C,4);line(204,126,x,126,G,4)
+ label((204+x)/2,150,'x',G);label(x+sign*16,(126+y)/2,'y',C);label((204+x)/2-sign*14,(126+y)/2-12,'r')
+ label(215,246,L===32?'Schemat wysokości':L===31?'Przykład kąta rozwartego':'Przykład kąta ostrego',M,16)
+ })
+ if([35,36,40].includes(L))return render(t=>{
+ let a=-.8+t*1.72,b=-2.2,x=215+91*Math.cos(a),y=125+91*Math.sin(a),u=215+91*Math.cos(b),v=125+91*Math.sin(b)
+ oval(215,125,91,91,M);line(215,125,x,y,G,3);dot(215,125);dot(x,y,G)
+ if(L===35){line(215,125,u,v,G);line(130,125+Math.sqrt(91**2-85**2),u,v,C,3);line(130,125+Math.sqrt(91**2-85**2),x,y,C,3);label(215,246,'Ten sam łuk • schemat',M,17)}
+ else{label(174,151,L===40?'(a, b)':'S');label((215+x)/2,107+(y-125)/2,'r',G);label(215,246,'Promień • schemat',M,17)}
+ })
+ if(L===38){
+ let points=[...text(p).replaceAll('−','-').matchAll(/([ABCSD])\s*=\s*\((-?\d+),\s*(-?\d+)\)/g)].map(m=>[m[1],+m[2],+m[3]])
+ if(points.length>=2)return render(t=>{
+ const dx=points.map(a=>a[1]),dy=points.map(a=>a[2]),scale=Math.min(286/(Math.max(...dx)-Math.min(...dx)||1),154/(Math.max(...dy)-Math.min(...dy)||1)),X=x=>215+scale*(x-(Math.max(...dx)+Math.min(...dx))/2),Y=y=>129-scale*(y-(Math.max(...dy)+Math.min(...dy))/2)
+ let [,x,y]=points[0],[,a,b]=points[1]
+ line(X(x),Y(y),X(a),Y(y),G,2,'5 5');line(X(a),Y(y),X(a),Y(b),P,2,'5 5')
+ line(X(x),Y(y),X(x+t*(a-x)),Y(y+t*(b-y)),C,4)
+ for(let [s,u,v] of points){dot(X(u),Y(v));label(X(u),Y(v)+(Y(v)<130?-14:27),s+' ('+u+', '+v+')',W,17)}
+ })
+ }
+ if(id>=10601&&id<=10608)return render(t=>{
+ let [d,r]=[[0],[2,0],[2,1],[5,0],[13,0],[3,2],[7,5],[2,0],[4,0]][id-10600]
+ label(215,47,'Przykład dla k = 1, 2, 3, 4',M,18)
+ for(let k=1;k<=4;k++){let x=k*98-30;if(k!==4){line(x,128,x+98,128,B);label(x+49,105,'+'+d,G,18)}dot(x,128,t*4>=k-1?C:B,8);if(t*4>=k-1)label(x,170,k*d+r,C,28)}
+ label(215,224,d+'k'+(r?' + '+r:''),G,23)
+ })
+ if(L===4&&id>=1121&&id<=1125)return render(t=>{
+ let r=[.1,.2,3/7,.2,.2][id-1121],n=id===1123?7:id===1121?10:5
+ label(215,53,id===1121?'70':id===1123?'7':id===1122?'100%':'b',W,24)
+ for(let i=0;i<n;i++)line(36+i*358/n,122,32+(i+1)*358/n,122,B,54)
+ for(let i=0;i<n*r;i++)line(36+i*358/n,122,36+(i+1)*358/n-4,122,C,54*smooth(t*2))
+ label(35+179*r,191,id===1121?'10%':id===1123?'3':id===1122?'40':'a',C,22)
+ })
+ let ways={4701:[5,6,6,6],4702:[5,5,4,3],4703:[5,8,8,7],4705:[10,9,8,7],4706:[4,9,9,9],4708:[10,9,8,7,6],4709:[10,10,10,10,10],4711:[6,7,7,7,3],147001:[5,4],147007:[5,4]}[id]
+ if(ways&&j)return render(t=>{
+ let w=360/ways.length,n=Math.min(ways.length,Math.floor(t*ways.length)+1)
+ label(215,45,'Liczba możliwości w kolejnych krokach',M,18)
+ ways.forEach((v,i)=>{let x=35+w*(i+.5);line(x-w*.32,150,x+w*.32,150,i<n?C:B,4)
+ if(i<n)label(x,134,v,C,32);if(i)label(x-w*.5,134,'×',M,22)})
+ label(215,212,'Iloczyn = '+ways.slice(0,n).reduce((a,b)=>a*b),G,25)
+ })
+ let seq={2602:[-1,1,3,5],2608:[-50,-55,-60,-65],2610:[-3,-1,1,3,5],2611:[3,15,35,63],2703:[-8,-32],2704:[12,'x',18],2711:[-12,48,-192,768],2713:[2,8,24,64],2805:[-2,5,29],2806:[-2,2,6,2],2808:[0,3,6,9,12],2809:[5,-3,5,-3,5],128006:[2,-8,42,-208,1042],128009:[2,5,11,23],128010:[0,6,18]}[id]
+ if(seq&&j)return render(t=>{
+ let start=({2602:50,2608:66,2703:7})[id]||1
+ let w=360/(seq.length-1)
+ seq.forEach((v,i)=>{let x=35+i*w,k=i*(id===2703?4:1)+start
+ if(i)line(x-w,130,x,130,B,3)
+ dot(x,130,t*(seq.length-1)>=i?G:M)
+ label(x,170,'n='+k,M,17)
+ if(t*(seq.length-1)>=i)label(x,103,v,C,23)})
+ })
+ if([4101,4102,141003].includes(id))return render(t=>{
+ let pair=({4101:[[2027,-5],[2027,5],[-2027,5]],4102:[[-2,-4],[2,4],[2,-4]],141003:[[-3,5],[3,-5]]})[id]
+ line(20,127,410,127,M);line(215,16,215,238,M)
+ let u=t*(pair.length-1),k=Math.min(Math.floor(u),pair.length-2)
+ let points=pair.map(([x,y])=>[215+110*Math.sign(x),127-65*Math.sign(y)])
+ points.forEach(([x,y],i)=>{if(i<=u){dot(x,y,i?C:G);label(x,y+(y>127?27:-14),'('+pair[i].join(', ')+')',W,18)}})
+ let [x,y]=points[k],[a,b]=points[k+1]
+ line(x,y,x+(a-x)*(u-k),y+(b-y)*(u-k),C,3,'6 5');dot(x+(a-x)*(u-k),y+(b-y)*(u-k),C,7)
+ })
+ const equations=steps.slice(2,-1).flatMap(s=>text(s.html).split(/[,;] |\. | więc | czyli /)).filter(x=>/[=≈≥≤<>+·²√]/.test(x)&&x.length<64)
+ let formula=j<2?rule.slice(split+1):equations[Math.min(j-2,equations.length-1)]||rule.slice(split+1)
+ let chain=formula.split(/\s+(?==|≈|⇒|≥|≤|→)/).filter(Boolean)
+ if(chain.length===1&&formula.length>28){let mid=formula.indexOf(' ',Math.floor(formula.length*.42));if(mid>0)chain=[formula.slice(0,mid),formula.slice(mid+1)]}
+ if(chain.length>4)chain=[chain[0],...chain.slice(-3)]
+ return render((t,u)=>{
+ let gap=chain.length>2?54:69,h=125-(chain.length-1)*gap/2
+ chain.forEach((s,i)=>{
+ let y=h+i*gap,prog=smooth((u*1.65-i/chain.length)*2.5),size=Math.min(32,625/s.length)
+ let w=Math.min(376,s.length*size*.54)
+ if(i)line(215,y-gap+18,215,y-28,B,2)
+ out+='<g opacity="'+(.1+.9*prog)+'">'
+ label(215,y+5+(1-prog)*10,s,i===chain.length-1?C:W,size)
+ if(i===chain.length-1)line(215-w/2,y+19,215-w/2+w*prog,y+19,G,2.4)
+ out+='</g>'
+ })
+ })
+}
+paint();raf=win.requestAnimationFrame(loop)
+}
+
+const lessonTemplate="<!doctype html><html lang=\"pl\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>\n*{box-sizing:border-box}body{margin:0;color:#e8f4ff;background:#0b1525;font:16px/1.5 system-ui;--sea:#61e5d7;--gold:#ffce7e;--dim:#a1b7ce}main{height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 30% 50%,#132941,transparent 70%)}\nheader,footer{padding:14px 22px;background:#0b1321}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #253754}small,#phase{color:var(--gold);letter-spacing:1.2px;font-size:12px;font-weight:650}h1{font-size:clamp(16px,2.4vw,23px);line-height:1.25;margin:6px 0 0;font-weight:550}\nbutton{color:#e1efff;cursor:pointer;background:#192a41;border:1px solid #304762;border-radius:10px;padding:9px 13px;font:inherit}button:hover{border-color:var(--sea)}button:disabled{opacity:.42}\n#board{flex:1;display:grid;grid-template-columns:46% 54%;align-items:safe center;overflow:auto}#art{padding:16px;min-width:0}#work{padding:22px;min-width:0;border-left:1px solid #324a60;overflow-wrap:anywhere}#previous{font-size:15px;color:var(--dim);margin:14px 0 7px}#card{font-size:clamp(18px,2.5vw,25px);line-height:1.46}#card.math,#card.answer{font-family:Georgia,serif;font-size:clamp(24px,3vw,34px);color:var(--sea)}#card.task{font-size:clamp(16px,2.1vw,21px)}\n#ink{padding:4px 0}#phase{display:block;text-transform:uppercase}#art svg{display:block;max-height:46vh}#drawing svg,.choices svg,#ink svg,dialog svg{height:auto;max-width:100%;margin:4px auto;display:block;background:white;color:#162739;padding:6px;border-radius:10px}#drawing svg{max-height:48vh}#drawing{background:white;border-radius:12px;padding:6px}#drawing svg[role]{margin:0 auto!important}#ticks{display:flex;gap:4px}#ticks button{padding:0;flex:1;border:0;height:6px;background:#354964}#ticks .now{background:var(--gold)}#ticks .past{background:var(--sea)}footer{border-top:1px solid #253754}input{width:100%;accent-color:var(--sea);margin:13px 0;cursor:pointer}.row{display:flex;align-items:center;gap:7px}#run{color:#082429;background:var(--sea);min-width:106px;font-weight:650}#speed{margin-left:auto}time{font-variant-numeric:tabular-nums;color:var(--dim);font-size:14px}#notes{max-height:90vh;border:1px solid #537391;background:#0d192b;color:white;max-width:min(660px,94vw);overflow-wrap:anywhere;border-radius:12px}#back{float:right;position:sticky;top:0}h3{font-size:15px;color:var(--sea)}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:.87em;color:#bed3e9;gap:8px;margin-top:12px}.part{margin:10px 0;font-size:.95em}#read{font-size:13px;margin-left:10px}#notes::backdrop{background:#010719bf}\n@media(max-width:620px){header,footer{padding:10px}#board{display:block}#work{border:0;padding:12px 16px 22px}#art{padding:5px 16px}#art svg{max-height:29vh;margin:auto}#drawing svg{max-height:38vh}button{padding:8px;font-size:13px}#run{min-width:75px}time{font-size:12px}#previous{font-size:13px;margin-top:7px}#phase,small{font-size:10px}.row{gap:4px;flex-wrap:wrap}#card.math,#card.answer{font-size:22px}}\n@media(max-height:420px){header{display:none}footer{padding:4px 15px}input{margin:5px 0}#work{padding:10px}#art svg{max-height:60vh}}\n</style><main><header><div><small id=\"tag\"></small><h1 id=\"topic\"></h1></div><button id=\"read\">Pełny zapis</button></header>\n<div id=\"board\"><div id=\"art\"></div><div id=\"work\"><div id=\"phase\"></div><div id=\"previous\"></div><div id=\"card\"></div></div></div>\n<footer><div id=\"ticks\"></div><input type=\"range\" min=\"0\" step=\"0.01\" value=\"0\" aria-label=\"Czas animacji\"><div class=\"row\"><button id=\"run\">Ⅱ Pauza</button><button id=\"prev\" aria-label=\"Poprzedni krok\">◀</button><button id=\"next\" aria-label=\"Następny krok\">▶</button><time></time><button id=\"speed\">1×</button><button id=\"full\" aria-label=\"Pełny ekran\">⛶</button></div></footer></main>\n<dialog id=\"notes\"><button id=\"back\">Wróć</button><div id=\"script\"></div></dialog></html>\n"
+function animationFor(uid){
+ if(uid in animIds)return originalAnimation(uid)
+ const [title,q]=data[keys.indexOf(uid)]
+ const dialog=document.getElementById('mathDemo'),frame=document.createElement('iframe')
+ frame.style='display:block;width:100%;height:min(78dvh,670px);border:0'
+ frame.allowFullscreen=true
+ frame.title="Animacja rozwiązania • "+title
+ frame.onload=()=>{if(frame.isConnected && frame.contentDocument.querySelector('#card'))makePlayer(frame.contentDocument,q,title)}
+ frame.srcdoc=lessonTemplate
+ dialog.onclose=()=>frame.remove()
+ dialog.append(frame);dialog.showModal()
+}
 function card(i){
 let [title,q]=data[i],d=done.has(i),v=answers[i],ok=v===q.answer,letters=q.letters||'ABCDEF',multi=(q.multi===true||q.answer==='BE'),partial=multi&&v?.length===1
-return '<article><div class="title row" style="justify-content:start"><small>'+q.source+' · '+q.label+'</small><h3>'+title+'</h3></div><p>'+q.prompt+'</p>'+(q.parts?partCards(i,q.parts):q.options.length?'<div class=options>'+q.options.map((o,j)=>'<button class="'+((multi?v?.includes(letters[j]):v===j)?partial?'active':ok?'right':'wrong':'')+'" onclick="pick('+i+','+j+')"><b>'+letters[j]+'.</b>'+o+'</button>').join('')+'</div><output>'+(!v&&multi||v==null?'':partial?'Wybierz drugą odpowiedź.':ok?'Brawo! Poprawna odpowiedź.':'Spróbuj jeszcze raz.')+'</output>':q.uid!==57?'':'<form onsubmit="return checkM(this)"><label class=search>m = <input required name=m aria-label="Wartość m" placeholder="Wpisz wynik"><button>Sprawdź</button></label><output></output></form>')+'<div class=foot><button class="mark '+(d?'done':'')+'" '+(ready?'':'disabled')+' onclick="mark('+i+',this)">'+icon(d?'M4 12l5 5L20 6':'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0')+(d?'Ukończone':'Oznacz jako zrobione')+'</button><details '+(opened.has(i)?'open':'')+' ontoggle="if(this.isConnected) this.open?opened.add('+i+'):opened.delete('+i+')"><summary>Odpowiedź '+icon('M6 9l6 6 6-6')+'</summary><div class=solution><b>'+(multi?q.answer.split('').join(' i '):q.options.length?letters[q.answer]+'. '+q.options[q.answer]:q.uid===57?'m = −5':q.answer)+'</b><br>'+q.explanation+'</div></details></div>'+(movies[q.uid]?'<button type="button" class="watch" aria-haspopup="dialog" onclick="watchTask('+i+')"><span aria-hidden="true">▶</span>Zobacz rozwiązanie wideo</button>':'')+'</article>'
+return '<article><div class="title row" style="justify-content:start"><small>'+q.source+' · '+q.label+'</small><h3>'+title+'</h3></div><p>'+q.prompt+'</p>'+(q.parts?partCards(i,q.parts):q.options.length?'<div class=options>'+q.options.map((o,j)=>'<button class="'+((multi?v?.includes(letters[j]):v===j)?partial?'active':ok?'right':'wrong':'')+'" onclick="pick('+i+','+j+')"><b>'+letters[j]+'.</b>'+o+'</button>').join('')+'</div><output>'+(!v&&multi||v==null?'':partial?'Wybierz drugą odpowiedź.':ok?'Brawo! Poprawna odpowiedź.':'Spróbuj jeszcze raz.')+'</output>':q.uid!==57?'':'<form onsubmit="return checkM(this)"><label class=search>m = <input required name=m aria-label="Wartość m" placeholder="Wpisz wynik"><button>Sprawdź</button></label><output></output></form>')+'<div class=foot><button class="mark '+(d?'done':'')+'" '+(ready?'':'disabled')+' onclick="mark('+i+',this)">'+icon(d?'M4 12l5 5L20 6':'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0')+(d?'Ukończone':'Oznacz jako zrobione')+'</button><details '+(opened.has(i)?'open':'')+' ontoggle="if(this.isConnected) this.open?opened.add('+i+'):opened.delete('+i+')"><summary>Odpowiedź '+icon('M6 9l6 6 6-6')+'</summary><div class=solution><b>'+(multi?q.answer.split('').join(' i '):q.options.length?letters[q.answer]+'. '+q.options[q.answer]:q.uid===57?'m = −5':q.answer)+'</b><br>'+q.explanation+'</div></details></div>'+(!movies[q.uid]?'<button class="watch demo" onclick="animationFor('+q.uid+')">▶ Zobacz animację</button>':'')+(movies[q.uid]?'<button type="button" class="watch" aria-haspopup="dialog" onclick="watchTask('+i+')"><span aria-hidden="true">▶</span>Zobacz rozwiązanie wideo</button>':'')+'</article>'
 }
 const loginBtn=document.querySelector('#cloudLogin'), transferBtn=document.querySelector('#transfer')
 let user=null,stop,db,auth,api,version=0,pending=false
