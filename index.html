@@ -59,7 +59,38 @@ button.watch:hover{background:var(--edge,#e1efee)}
 <footer class=row><button id="resetTheme">Przywróć domyślny</button><button id="applyTheme">Gotowe</button></footer></dialog>
 <aside id=side></aside><main id=panel><section><nav id="sections" aria-label="Zestawy"><a href="#lekcje">Lekcje</a><a href="#pewniaki">Pewniaki maturalne</a></nav><div class=banner>
 <svg class=art viewBox="0 0 350 180" preserveAspectRatio="xMaxYMid meet" fill="none"><defs><pattern id=grid width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="var(--mid,#abdcd3)"/></pattern></defs><rect width="350" height="180" fill="url(#grid)"/><g stroke="var(--ink,#126058)" stroke-width="2" stroke-linejoin="round"><path fill="#fff" d="M55 108l56-29 56 29-56 31z"/><path fill="var(--soft,#72d8bc)" d="M55 108V50l56 30v59z"/><path fill="var(--tone,#18a58e)" d="M111 80l56-30v58l-56 31z"/><path fill="var(--light,#ecfff9)" d="M55 50l56-28 56 28-56 30z"/><path d="M111 22v57l56 29M111 79l-56 29" stroke-dasharray="4 5" opacity=".6"/><path d="M183 128h145M241 155V15"/><path d="M189 30Q241 234 306 23" stroke="var(--ink,#008673)" stroke-width="4"/><circle cx="241" cy="134" r="6" fill="#ffc65d"/></g><g fill="var(--ink,#155c55)" font-size="24" font-family="Georgia" font-style="italic"><text x="181" y="80">x²</text><text x="274" y="154">π</text></g><path d="M25 121l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM200 6l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#ffb745"/></svg>
-<h1 id=heading></h1><div class=stats id=stats></div></div><div id="catalog" hidden>Formuła 2023 · Poziom podstawowy · 100 zadań w 25 tematach.<a target="_blank" rel="noopener noreferrer" href="https://www.matemaks.pl/pewniaki-maturalne-formula-2023">Otwórz zestaw na stronie źródłowej ↗</a></div><div class=tabs id=tabs></div><div id=msg role=alert></div><div id=list></div></section></main>
+<h1 id=heading></h1><div class=stats id=stats></div></div><div id="catalog" hidden>Formuła 2023 · Poziom podstawowy · 100 zadań w 25 tematach.<a target="_blank" rel="noopener noreferrer" href="https://www.matemaks.pl/pewniaki-maturalne-formula-2023">Otwórz zestaw na stronie źródłowej ↗</a></div><style>
+.study{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.study button,.study a,#desk button,#padbox button,#desk a{background:var(--field,#edf2f7);color:#24394d;border:1px solid var(--edge,#dce5ec);justify-content:center;padding:9px 12px}
+.study button:hover,#desk button:hover,#padbox button:hover{border-color:currentColor}
+.study .go,#desk .go,#padbox .go{background:#153953;color:white}
+.study.compact button{font-size:13px;padding:6px 9px}
+#desk,#padbox{width:min(700px,96vw);max-width:96vw;max-height:93dvh;padding:18px;border-radius:20px;overflow:auto;overflow-wrap:anywhere}
+#desk h2,#padbox h2{margin:0;font-size:21px}
+#desk input,#desk select,#desk textarea,#padbox textarea{padding:9px;border-radius:8px;border:1px solid #aebeca;background:white;color:#18283d;font:inherit;max-width:100%}
+#desk textarea,#padbox textarea{width:100%;min-height:90px}
+#desk .item{width:100%;justify-content:space-between;text-align:left;margin:7px 0}
+#desk .on{background:var(--wash,#d7f6ed);border:2px solid #178576}
+#desk .strip{display:flex;gap:5px;flex-wrap:wrap;margin:15px 0}
+#desk .strip button{padding:6px;min-width:34px}
+#desk .strip .flag{box-shadow:inset 0 -4px #edac35}
+#desk .hint{font-size:14px;color:#506277}
+#desk .box{padding:14px;background:var(--wash,#d7f6ed);border-radius:14px;margin:14px 0}
+#padbox canvas{width:100%;aspect-ratio:1.55;touch-action:none;background:linear-gradient(#dae5ed 1px,transparent 1px),linear-gradient(90deg,#dae5ed 1px,transparent 1px),white;background-size:22px 22px;border:1px solid #cad7df}
+#keysCalc{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0 16px}
+#displayCalc{display:block;text-align:right;font-size:24px;padding:8px;background:#10293d;color:white;border-radius:10px;overflow-wrap:anywhere}
+#desk img,#desk svg{max-width:100%}
+#desk table{display:block;overflow:auto}
+#desk button:disabled{opacity:.5}
+</style>
+<div id=workbar class=study></div>
+<dialog id=desk><div class=row><h2 id=deskTitle></h2><button onclick="desk.close()">Zamknij</button></div><div id=deskBody></div></dialog>
+<dialog id=padbox><div class=row><h2>Pomoce</h2><button onclick="padbox.close()">Wróć</button></div>
+<div class=study><a target=_blank rel=noopener href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Informatory/wybrane_wzory_matematyczne_EM2023.pdf">Karta wzorów CKE ↗</a><button onclick="calcPanel.hidden=!calcPanel.hidden">Kalkulator</button></div>
+<div id=calcPanel><div id=displayCalc>0</div><div id=keysCalc></div></div>
+<div class=row><b>Brudnopis</b><div class=study><button onclick="strokes.pop();repaint()">Cofnij</button><button onclick="strokes=[];repaint()">Wyczyść</button></div></div>
+<canvas id=sheet width=1240 height=800></canvas><textarea id=memo placeholder="Obliczenia i notatki…" aria-label="Brudnopis tekstowy"></textarea><small>Brudnopis jest wspólny dla zadań do odświeżenia strony lub zmiany konta.</small></dialog>
+<div class=tabs id=tabs></div><div id=msg role=alert></div><div id=list></div></section></main>
 <dialog id="mathDemo" style="width:min(97vw,1060px);max-width:97vw;padding:0;background:#090f1d;max-height:95dvh"><div style="text-align:right;padding:8px"><button style="color:white;background:#24334c" onclick="this.closest('dialog').close()">Zamknij ✕</button></div></dialog><dialog id="movie"  aria-labelledby="movieTitle">
 <div class="row"><h3 id="movieTitle"></h3><button type="button" onclick="document.getElementById('movie').close()">Zamknij ✕</button></div>
 <p id="movieNote"></p><div id="moviePlayer"></div>
@@ -158,36 +189,47 @@ const ids=data.map((_,i)=>i)
 const keys=ids.map(i=>data[i][1].uid)
 const courseIds=ids.filter(i=>data[i][1].source!=="Pewniaki"),examIds=ids.filter(i=>!courseIds.includes(i));let allIds=courseIds
 const count=a=>a.filter(i=>done.has(i)).length
-function choose(f){selectedLesson="";filter=0;query.value='';side.classList.remove('open');draw();panel.scrollTop=0}
-query.oninput=()=>{selectedLesson="";filter=0;draw();panel.scrollTop=0}
-function lesson(j){selectedLesson=query.value=lessons[j];filter=0;draw();panel.scrollTop=0;side.classList.remove('open')}
+function choose(f){shelf="";selectedLesson="";filter=0;query.value='';side.classList.remove('open');draw();panel.scrollTop=0}
+query.oninput=()=>{shelf="";selectedLesson="";filter=0;draw();panel.scrollTop=0}
+function lesson(j){shelf="";selectedLesson=query.value=lessons[j];filter=0;draw();panel.scrollTop=0;side.classList.remove('open')}
 function pick(i,j){
 let q=data[i][1]
 if((q.multi===true||q.answer==='BE')){
 let x=answers[i]||'',c='ABCDEF'[j]
 answers[i]=x.includes(c)?x.replace(c,''):[...(x.length===2?'':x),c].sort().join('')
 }else answers[i]=j
+if(typeof answers[i]!=='string'||answers[i].length===2)record(i,answers[i]===q.answer)
 draw()
 }
 function logs(){lesson(lessons.indexOf('Logarytmy'))}
 function checkM(form){
 let n=form.elements.m.value.trim().replace('−','-').replace(',','.')
 form.querySelector('output').textContent=!/^[+-]?\d+([.]\d+)?$/.test(n)?'Wpisz liczbę.':Number(n)===-5?'Brawo! Poprawna odpowiedź.':'Spróbuj jeszcze raz.'
+if(Number.isFinite(+n)&&n){record(keys.indexOf(57),+n===-5);bar()}
 return false
 }
 function draw(){
 side.innerHTML='<h4>'+(exam?'PEWNIAKI':'LEKCJE')+'</h4><button onclick="choose(0)" class="'+(!selectedLesson&&!query.value?'active':'')+'">Wszystkie zadania<span>'+allIds.length+'</span></button>'+lessons.map((t,j)=>'<button class="'+(selectedLesson===t?'active':'')+'" onclick="lesson('+j+')">'+data[allIds.find(i=>data[i][0]===t)][1].lesson+'. '+t+'<span>'+allIds.filter(i=>data[i][0]===t).length+'</span></button>').join('')
-let a=allIds.filter(i=>selectedLesson?data[i][0]===selectedLesson:(data[i][0]+' '+data[i][1].source+' '+data[i][1].label+' '+data[i][1].prompt.replace(/<[^>]+>/g,'')).toLowerCase().includes(query.value.trim().toLowerCase())),n=count(a),pct=Math.round(100*n/(a.length||1))
-heading.textContent=selectedLesson?selectedLesson:(query.value?'Wyniki wyszukiwania':exam?'Pewniaki maturalne':'Wszystkie zadania')
+bar();let a=shelf?ids.filter(i=>matches(i,shelf)):allIds.filter(i=>selectedLesson?data[i][0]===selectedLesson:(data[i][0]+' '+data[i][1].source+' '+data[i][1].label+' '+data[i][1].prompt.replace(/<[^>]+>/g,'')).toLowerCase().includes(query.value.trim().toLowerCase())),n=count(a),pct=Math.round(100*n/(a.length||1))
+heading.textContent=shelf?groups[shelf]:selectedLesson?selectedLesson:(query.value?'Wyniki wyszukiwania':exam?'Pewniaki maturalne':'Wszystkie zadania')
 stats.innerHTML='<div class=row><span>Ukończono <b>'+n+' z '+a.length+'</b> zadań</span><b>'+pct+'%</b></div><i><b style="width:'+pct+'%"></b></i>'
 total.textContent='Lekcje '+count(courseIds)+' / '+courseIds.length+' · Pewniaki '+count(examIds)+' / '+examIds.length
 tabs.innerHTML=['Wszystkie','Do zrobienia','Ukończone'].map((t,j)=>'<button class="'+(filter===j?'chosen':'')+'" onclick="filter='+j+';draw()">'+t+' '+[a.length,a.length-n,n][j]+'</button>').join('')
 list.innerHTML=a.filter(i=>!filter||done.has(i)===(filter===2)).map(card).join('')||'Brak zadań spełniających te kryteria.'
 }
+function gradeParts(i){
+let full=true,wrong=false
+data[i][1].parts.forEach(([t,o,key],k)=>{
+let v=answers[i+'-'+k]
+if(!o.length||v==null||Array.isArray(key)&&v.length!==key.length)full=false
+else if(Array.isArray(key)?!key.every(x=>v.includes(x)):v!==key)wrong=true
+})
+if(wrong||full)record(i,!wrong)
+}
 function pickPart(i,k,j){
  const id=i+'-'+k,key=data[i][1].parts[k][2],prev=answers[id]||[]
  answers[id]=prev.includes(j)?prev.filter(x=>x!==j):[...prev.slice(1-key.length),j]
- draw()
+ gradeParts(i);draw()
 }
 function partCards(i,parts){
  return parts.map(([title,opts,key,alphabet='ABCDEF'],k)=>{
@@ -196,7 +238,7 @@ function partCards(i,parts){
  const selected=value||[],full=selected.length===key.length,correct=full&&key.every(x=>selected.includes(x))
  return '<p>'+title+'</p><div class="options">'+opts.map((o,j)=>'<button aria-pressed="'+selected.includes(j)+'" class="'+(selected.includes(j)?full?correct?'right':'wrong':'active':'')+'" onclick="pickPart('+i+','+k+','+j+')"><b>'+alphabet[j]+'.</b>'+o+'</button>').join('')+'</div><output aria-live="polite">'+(full?correct?'Brawo! Poprawna odpowiedź.':'Spróbuj jeszcze raz.':selected.length?'Wybierz drugą odpowiedź.':'')+'</output>'
  }
- return '<p>'+title+'</p>'+(opts.length?'<div class="options">'+opts.map((o,j)=>'<button aria-pressed="'+(value===j)+'" class="'+(value===j?(j===key?'right':'wrong'):'')+'" onclick="answers[&quot;'+i+'-'+k+'&quot;]='+j+';draw()"><b>'+alphabet[j]+'.</b>'+o+'</button>').join('')+'</div><output>'+(value==null?'':value===key?'Brawo! Poprawna odpowiedź.':'Spróbuj jeszcze raz.')+'</output>':'')
+ return '<p>'+title+'</p>'+(opts.length?'<div class="options">'+opts.map((o,j)=>'<button aria-pressed="'+(value===j)+'" class="'+(value===j?(j===key?'right':'wrong'):'')+'" onclick="answers[&quot;'+i+'-'+k+'&quot;]='+j+';gradeParts('+i+');draw()"><b>'+alphabet[j]+'.</b>'+o+'</button>').join('')+'</div><output>'+(value==null?'':value===key?'Brawo! Poprawna odpowiedź.':'Spróbuj jeszcze raz.')+'</output>':'')
  }).join('')
 }
 const movies={"6001":["AXBu8MsKFJM",0,4036],"6002":["caxdzJhr790",81,4518],"6003":["lCcAh39dxKQ",0,4357],"6004":["4eFK5RLU5Gk",0,3834],"6005":["fuDCn5dnOP0",0,3438],"6006":["fXmNGIdE-o4",475,5136],"6007":["4QmMi755LHY",0,3904],"6008":["fXmNGIdE-o4",581,5138],"6009":["OE8WkPbmPNo",0,3907],"6010":["eXtJ_7hvHLQ",0,3944],"6011":["hlkhAGInajw",0,4288],"6012":["HqAucw26Rho",0,4359],"6013":["02ja3nUfY7g",0,4287],"6014":["A9VH5NeV2Rk",0,4356],"6015":["SBJ3hlK6RjU",0,1341],"6016":["odcEQIHDxRM",0,1381],"6017":["Q3C5i6utwwc",0,4286],"6018":["8qEXntqR36U",0,4358],"6019":["fXmNGIdE-o4",676,5140],"6020":["EOBNVyjgVpU",0,4284],"6021":["bBH0v7P6wF4",0,4040],"6022":["dPtAU9_dYw4",0,4282],"6023":["sc6x032Ou5c",389,4620],"6024":["fMNHyoulC_c",320,4675],"6025":["caxdzJhr790",437,4522],"6026":["fMNHyoulC_c",570,4678],"6027":["piHt05N6zCE",888,4832],"6028":["zduYjKI1Px4",682,5087],"6029":["sc6x032Ou5c",465,4621],"6030":["1BGV3OXy4dE",0,3909],"6031":["piHt05N6zCE",827,4831],"6032":["caxdzJhr790",548,4524],"6033":["84VQFFYFj3g",0,4291],"6034":["dENq6dXf7_U",0,4363],"6035":["fXmNGIdE-o4",888,5143],"6036":["qLQxbWvjmYM",0,4292],"6037":["GtBXugnSnHE",0,4364],"6038":["piHt05N6zCE",990,4833],"6039":["fXmNGIdE-o4",1233,5147],"6040":["AqgEBVWJDEY",0,3844],"6041":["xGpwgW1rBgs",0,3915],"6042":["bFQuSCjq0tI",1564,3955],"6043":["9C5rbCciOiQ",0,4058],"6044":["H5-_Qgd725c",0,4084],"6045":["gSZtzPyoXuc",0,4312],"6046":["cluMymIXav8",0,4366],"6047":["IYW0cWuI-z0",0,4299],"6048":["KT1mp1rECG4",0,4046],"6049":["piHt05N6zCE",1811,4840],"6050":["sc6x032Ou5c",1105,4627],"6051":["TAVLXT1feWk",0,3856],"6052":["bhRymuxYpdc",0,3929],"6053":["bFQuSCjq0tI",2618,3966],"6054":["_R-8J2pVbS4",0,4061],"6055":["sfbsR0Q-Ocs",0,3851],"6056":["9pJgitdh4Es",0,3923],"6057":["bFQuSCjq0tI",2273,3962],"6058":["sjUyYERZKZQ",0,4054],"6059":["fRNgqTAop1g",0,4374],"6060":["-ILEx3YyJM0",0,3850],"6061":["bFQuSCjq0tI",2133,3960],"6062":["ksxZPzG3Ilc",0,3922],"6063":["gPiHcGz5sdo",0,4053],"6064":["uBeLfrrqWmU",0,3853],"6065":["bFQuSCjq0tI",2336,3963],"6066":["3xPRDXUqI7U",0,4378],"6067":["x6hBfFniU0I",0,4055],"6068":["caxdzJhr790",2062,4545],"6069":["fXmNGIdE-o4",2717,5158],"6070":["F9j0DMR81vk",0,4298],"6071":["uy3C4FQPQiw",0,4383],"6072":["rQ4Crv5qeX4",0,3857],"6073":["YE6oJwwtxms",0,3928],"6074":["bFQuSCjq0tI",2430,3964],"6075":["iM3lIS_caaY",0,4063],"6076":["IB2FxLHJzKs",0,3938],"6077":["bFQuSCjq0tI",3251,3973],"6078":["_I7mKhtFvqc",0,4065],"6079":["sc6x032Ou5c",2256,4644],"6080":["pzyMe5a1UJ0",0,3861],"6081":["u_EDu53DZPw",0,4304],"6082":["MuW9LRV4u00",0,4386],"6083":["sc6x032Ou5c",2451,4646],"6084":["zduYjKI1Px4",2342,5113],"6085":["TvGSq6qJNNs",0,3863],"6086":["bFQuSCjq0tI",3626,3976],"6087":["q6FtMeuqEWI",0,3939],"6088":["H_bw-4ivVE4",0,4066],"6089":["a_QNxtKL4Ik",0,4067],"6090":["XLEfhDsLnZM",0,3865],"6091":["WLZDxTeiFlY",0,3940],"6092":["bFQuSCjq0tI",3690,3977],"6093":["ciggFWd0zSQ",0,4388],"6094":["Tv82UTMiH8Q",0,3864],"6095":["bFQuSCjq0tI",3784,3978],"6096":["KYODnGMldpc",0,4068],"6097":["-YNH1OQMxtA",0,3941],"6098":["bFQuSCjq0tI",3919,3979],"6099":["1em2XJQVnFU",0,4071],"6100":["z0m76uyTQ4A",0,3866],"1000":["6c_UjbCc4GE",0,2241],"1001":["yW1ISEDqTkc",0,3394],"1002":["Xz6HzQv1ZlA",0,3701],"1003":["s9QcuE53joE",0,3176],"1004":["lCcAh39dxKQ",0,4357],"1005":["sc6x032Ou5c",46,4616],"1006":["caxdzJhr790",30,4517],"1007":["7mmS_QsfxbE",0,3429],"1008":["YBW-EY4OJT0",0,4281],"1009":["uIStO9LVPnE",0,3483],"1010":["RdJxrRiyw7s",0,3548],"1011":["caxdzJhr790",81,4518],"1012":["r7nFCze459k",0,3344],"1013":["PvqpuKT_d1I",0,2604],"1014":["3dmlb0oyv0o",0,4285],"1015":["uv9rR_9oeQg",0,2692],"1016":["lPu7USzBDIY",0,2240],"1017":["P89zDbB4FsU",0,3297],"1018":["0HkNqM0ghAk",0,3736],"1019":["Q3C5i6utwwc",0,4286],"1020":["8qEXntqR36U",0,4358],"1021":["fMNHyoulC_c",179,4673],"1022":["Lxjkf54hF1k",0,3177],"1023":["2CxB7_SCCsw",0,2909],"1024":["4rfC8k3M6Ks",0,2999],"1025":["fuDCn5dnOP0",0,3438],"1026":["6FOh99mWALY",0,2962],"1027":["Poz-zXLzQnQ",0,3253],"1028":["ClG1BDN7ucc",0,3295],"1029":["7WhOTS6a-zc",0,3347],"1030":["GkXUEUcDUsg",0,3395],"1031":["EbG1zFj8LJk",0,3481],"1032":["RdJxrRiyw7s",46,3549],"1033":["nPWDGjnjTCw",0,3702],"1034":["rZdoCb_Pmw4",0,3051],"1035":["2EkDgQXaBu0",0,2769],"1036":["hlkhAGInajw",0,4288],"1037":["HqAucw26Rho",0,4359],"1038":["exZ5AHxAmAM",0,3437],"1039":["wNr0iiQOcnk",0,2657],"1040":["RGMWJiBhBvM",0,4516],"1041":["fMNHyoulC_c",0,4669],"1042":["02ja3nUfY7g",0,4287],"1043":["sc6x032Ou5c",0,4615],"1044":["A9VH5NeV2Rk",0,4356],"1045":["TPq6upx1Gxc",0,271],"1046":["ympPOpAOc4w",0,308],"1047":["Pw4YT7zc-ME",0,734],"1048":["6dtVcHeYY9s",0,3296],"1049":["gR6yOXs5J1Q",0,3396],"1050":["79NmtgRcoVA",0,3345],"1051":["Cbk11_3_MXw",0,2964],"1052":["dTzgU-ypkx0",0,3482],"1053":["YuU8ssdJGDQ",0,3178],"1054":["8o3ixQjGVOg",0,3704],"1055":["6P7gfkKpYfY",0,3436],"1056":["6P7gfkKpYfY",0,3436],"1057":["aziTlS4lphU",0,1853],"1058":["2vZloYXNEeE",0,3431],"1059":["W7Zzq4JYT98",0,2911],"1060":["mTr6TuOIWNQ",0,4360],"1061":["caxdzJhr790",621,4525],"1062":["sc6x032Ou5c",509,4622],"105001":["xQxOCbkiSUE",0,3703],"105002":["xZwb2QXqZcw",0,3049],"105003":["VAF-bcrZGcU",0,3294],"105004":["AhbQ2Ykznt0",0,3479],"105006":["hJNdbY1LppE",0,2695],"105007":["uTJ7LJp5Wq4",0,3433],"105008":["oPIujN9Fm-E",0,3434],"105009":["GB9mbEvdpL0",0,3439],"106001":["GOneLNdlEYI",113,4230],"106002":["caxdzJhr790",261,4521],"106003":["sc6x032Ou5c",212,4619],"106008":["F7cdJbKg2GU",0,3442],"106009":["dPtAU9_dYw4",0,4282],"106011":["EOBNVyjgVpU",0,4284],"106012":["-Mx7uP8oKmA",0,4283],"106014":["WleT3gGgF5E",0,3424],"106015":["_nmCe1kL6wY",0,3278],"106016":["pQ9znSnCf-k",0,3731],"106017":["T0WJh7VHliQ",0,3509],"107001":["ogozMLOV9RU",0,4311],"107002":["wyX-0gP-ILM",1276,4170],"107003":["GOneLNdlEYI",577,4236],"107004":["EGmOCHfmZzU",0,1733],"107005":["mCHJjj6sd1U",0,3054],"107006":["B0tSdve7RXg",0,3269],"107007":["GOneLNdlEYI",703,4238],"108001":["RRinkkfX7vg",0,3487],"108003":["rwXyjKH7xxg",0,4365],"108004":["ma4YNGfiKuM",0,4316],"108005":["QIVVLRjQe5c",0,1316],"108007":["iH3ilAFvZZ0",0,1577],"108008":["qqBKx-3arNk",0,2775],"108009":["6ybaPiwu37s",0,2968],"108010":["1cCCHn3YwPk",0,3061],"108011":["fgnP4vUo2Eo",0,3302],"109001":["bQybEaRv1qA",0,3848],"109002":["cluMymIXav8",0,4366],"109004":["G9OKag6l2qM",0,3301],"109005":["Cz4beUoll2M",0,3008],"109006":["la6FE6uADGI",0,3401],"109007":["yGcKqqCTTZQ",0,3489],"109008":["e8xv5p9s4As",0,2965],"109009":["7LOPn42MyYs",0,2666],"109010":["SomR_pZ7NwA",0,3709],"109011":["d7sHRJmfDnE",0,2966],"109012":["gSZtzPyoXuc",0,4312],"109013":["E0PwO1_tg4c",0,3402],"109014":["s9qo_0l4WdY",0,3266],"109015":["n0pwoJDQzn8",0,3374],"109016":["3tCDIIzI8UA",0,4313],"110002":["XeAm4gR0n9g",0,3485],"110003":["nVaXNYqqt1U",0,3254],"110004":["5VTOSvFmgGU",0,3706],"110005":["fCBwNPHjTK8",0,3349],"110006":["ZtXZFwvsQhg",0,3399],"110007":["o-vqpQsoRHQ",0,4290],"111001":["819JLjuCd_0",0,3484],"111002":["4t54BnROeaw",0,2913],"111003":["ZhZGntNUD_I",0,2967],"111004":["Bg3kpn_SHGM",0,3003],"111005":["E5A5i0v7qTY",0,3298],"111006":["oWnfZcH4YCo",0,4293],"111007":["j_8md7L4Xhc",0,4362],"112007":["fMNHyoulC_c",613,4679],"113001":["bFQuSCjq0tI",1470,3954],"113002":["fXmNGIdE-o4",1181,5146],"113003":["gKLubXDwgAk",0,3849],"113004":["zQjdyBv443g",0,3918],"113005":["H6AqPsSpGYU",0,2916],"113006":["8qlfVqsIwW8",0,3404],"113007":["vWxPgnbLjNc",0,3403],"113008":["N0XUGmJFFJg",0,3711],"113009":["uWoaJWuugMI",0,3405],"113010":["5oUt2UL-RNk",0,4314],"113011":["X4qFnGnZ7h0",0,4315],"113012":["FjTEse7gE6U",0,3327],"114001":["3Wze8bLkAns",0,3490],"114002":["g37dGe6l8CU",0,2526],"114003":["QPM4AeqS6G0",0,3710],"114004":["Zo0by0aD8EY",0,2796],"114005":["ThKZy8mnywg",0,2682],"114007":["2YaaL1dm7EY",0,1884],"114008":["_ohwR2WnTrw",0,2401],"114009":["OiT2tXfvdFY",0,4367],"114010":["qRruhGpYCtM",0,3513],"115001":["QPZ2igfp_TQ",0,2702],"115002":["Zxjrf_Kouyk",0,3150],"115003":["WhrwxP_flzE",0,1598],"115004":["kI2V8FBnJwE",0,1906],"115005":["fMJNLbBw4QU",0,1893],"116001":["5pQcUw4X1pQ",0,2935],"116002":["GOrdBzRIoXw",0,2986],"116003":["qc5RcHRB5HM",0,3200],"116004":["xfONZu-CARQ",0,3276],"116005":["Qk9PM5xaW2g",0,3322],"116006":["y3kEaKvmP0Q",0,3372],"116007":["qVWRu9OnYFs",0,3422],"116008":["EblSTkHCrLY",0,3729],"116009":["DDpRpKnoigE",0,1874],"116010":["GtBXugnSnHE",0,4364],"116011":["qLQxbWvjmYM",0,4292],"117002":["_f0xI32Jo-0",0,1241],"117003":["K6nR9tMcWFg",0,1312],"117004":["RtNW7bkkUWE",0,1201],"118002":["oWmXz-jLz0Y",0,1000],"118003":["EaG2xZmxCik",0,1575],"118004":["woAlrq_BKOg",0,2178],"118005":["-IleV4QE5xQ",0,3299],"118006":["JaRSqlsduH0",0,3486],"118007":["0VV-omhnnNA",0,344],"118008":["XBcIVN9t4oA",0,2380],"118009":["caxdzJhr790",496,4523],"118010":["sc6x032Ou5c",465,4621],"118011":["piHt05N6zCE",888,4832],"119001":["lWfmXTlYFvQ",0,2961],"119002":["qc-maQh6Gww",0,3432],"119003":["uTJ7LJp5Wq4",0,3433],"119004":["tsZHbOgevoc",0,3480],"119005":["aS74nGF3ulc",0,4289],"119006":["scZ7mYhRMpo",0,4361],"119007":["Z31mJStTDic",0,3440],"119008":["iNgIWYv9JWk",0,3067],"119009":["f-nsd9o78Rk",0,3004],"119010":["RJHLLJGiWhg",0,2661],"120001":["lWfmXTlYFvQ",0,2961],"120002":["f-nsd9o78Rk",0,3004],"120003":["iNgIWYv9JWk",0,3067],"120005":["ET4_uJtK8pg",0,3323],"120006":["V1heT4cJ9tQ",0,3423],"120007":["suBiL4ESUmQ",0,3435],"120008":["84VQFFYFj3g",0,4291],"120009":["dENq6dXf7_U",0,4363],"121001":["4KHJ1fsqQMI",0,3270],"121002":["ps4WLmA1IPY",0,3715],"122001":["__LAhQRQoak",0,3448],"122002":["2-3fjFP77Ak",0,2698],"122003":["TfSJAwViuCQ",0,2778],"122004":["2SDciAnLrls",0,3400],"122005":["trDB_IH-PVY",0,3488],"122006":["lsYZflDiPxo",0,3712],"123001":["RJHLLJGiWhg",0,2661],"124001":["k_HUlbTXHjU",0,2383],"124002":["wvXRffDhNWE",0,2512],"124003":["f9o5QWHeyiA",0,2530],"124004":["g1iYmDsNBwA",0,2632],"124005":["olAMVJo8WAQ",0,3137],"124006":["B_6igOENyu8",0,3149],"124008":["B0tSdve7RXg",0,3269],"124009":["jkMk_Z4ILxU",0,3354],"126001":["pvxGO-4zDDY",0,3268],"126002":["sV3-iU_NN7g",0,3305],"126003":["PrQ38zVuMoo",0,3307],"126004":["DTsuR80yvsw",0,3358],"126006":["HCv6UJFPMpI",0,3406],"126007":["j4oA_NRGWpc",0,4373],"126008":["Cmnf4C6aLMo",0,3062],"126009":["9vltHwxmY-g",0,3492],"126011":["9NwamjYRRT8",0,2969],"126012":["gCJSTs_APi0",0,3142],"126013":["XOYjrRcd4OU",0,3460],"126014":["UL-anz2Kjjo",0,3508],"126015":["LwPeQxYvcFA",0,3730],"126016":["cF1P_BxJoLU",0,2633],"126017":["5eD9qF8nRwg",0,2688],"126018":["OMTA4rCns70",0,3030],"127001":["pZ2DHNOdJ3c",0,3063],"127002":["fRNgqTAop1g",0,4374],"127003":["LpwCDPCMTKg",0,2212],"127004":["7tryE84mtbg",0,2668],"127005":["oWlbCwBnYlM",0,3146],"127006":["qNVi-HS5vrU",0,2704],"127007":["a135DFesu5M",0,3356],"127008":["_kTc8c4ZiyY",0,3714],"127009":["xizwX4Q_L44",0,2615],"127010":["h0wcPTQ7CYE",0,3493],"127011":["IWO5SAobBW8",0,2513],"127012":["lsb4A8Ia3Xc",0,1916],"127013":["bSWiBHL_qVg",0,1920],"127014":["0KQ51YW5zco",0,3462],"127015":["Ps5y492U00E",0,2990],"127016":["aLr1gGcm8Y0",0,1921],"127017":["yunZqPb_MvI",0,1908],"127018":["EHvUkh_RvAw",0,1918],"127019":["1yh9yD7BfVQ",0,3207],"128001":["eSYJiCAcyNw",0,4092],"128002":["fMNHyoulC_c",1096,4688],"128003":["wyX-0gP-ILM",1800,4176],"128005":["FJmROfj7JI0",0,3459],"128007":["piHt05N6zCE",2445,4843],"128011":["GOneLNdlEYI",954,4246],"129001":["9I7P9urq7N0",0,1369],"129002":["IeFryQvbNjg",0,2533],"129003":["M8_x9N-PG4Y",0,2799],"129004":["vVQetcl9myw",0,3080],"129005":["MK38Jd89hbU",0,3164],"129006":["N56SvOVO2r4",0,3328],"129007":["NT-XgP4DAaU",0,3428],"129008":["LdXIaVhf7XM",0,1603],"3010":["dh52QVwslaA",1731,5184],"130002":["kCTkj1F5_eE",0,3267],"130003":["bFQuSCjq0tI",2336,3963],"130004":["KUqDSeYnGOA",0,3409],"130005":["qFiIpWfV5zw",0,4056],"130006":["GOneLNdlEYI",1168,4249],"130007":["fMNHyoulC_c",1316,4692],"130008":["fMNHyoulC_c",1361,4693],"130009":["zduYjKI1Px4",1561,5101],"130010":["NsTwSsPCZtU",0,4375],"130011":["caxdzJhr790",1716,4539],"130012":["omwfl1RFCIw",0,3717],"130014":["fXmNGIdE-o4",1809,5152],"130016":["J7FmxNtStgU",0,3854],"130017":["VpsghtdG3xU",0,3359],"130018":["sc6x032Ou5c",1621,4635],"130019":["wyX-0gP-ILM",2113,4181],"130020":["S4idCZbzkUc",0,3925],"130021":["zduYjKI1Px4",1881,5106],"130022":["caxdzJhr790",1607,4538],"130024":["cFws1URJtow",0,2484],"130025":["VU1eX1OSv34",0,2685],"131001":["3xPRDXUqI7U",0,4378],"131002":["fXmNGIdE-o4",2319,5156],"131003":["-htqhM3M4KQ",0,2973],"131004":["TDadvk_EqkU",0,3494],"131005":["uBeLfrrqWmU",0,3853],"131006":["x6hBfFniU0I",0,4055],"131007":["edoH21zmBqw",0,4095],"131008":["piHt05N6zCE",2686,4845],"131009":["DUEbz8760m0",0,2972],"131010":["Ld6SSkVMpIs",0,3160],"132003":["tFPrBn7zqUs",0,2187],"132005":["LRSXhx4JaVM",0,3468],"132006":["XdeGd58Nu0E",0,3469],"132007":["jtx7RbTSzcc",0,1468],"132008":["nI4U9wqU3Ho",0,2522],"134001":["FPkxIHU15y0",0,2388],"134002":["eRxUGYR1F4I",0,3065],"134003":["F-n_JAcYPbM",0,3310],"134004":["z4_kokDAvd4",0,2793],"134005":["suFwyMr9TBk",0,3163],"134006":["iA77WIMn2fE",0,3426],"134007":["H-X97S6foW0",0,3472],"134008":["HQ2uUuE2Nc0",0,3477],"134009":["L9DLj7HA8JU",0,3511],"134010":["A69pLJ5qzjs",0,3733],"134011":["HFelr96fYYU",0,3475],"134012":["Dj8j4HAMrk8",0,3473],"134013":["fyGq-UsCGVw",0,3282],"135001":["RDau_br6-is",0,3495],"135002":["ouFZM4ULgvA",0,3719],"135003":["TAVLXT1feWk",0,3856],"135004":["bhRymuxYpdc",0,3929],"135005":["_R-8J2pVbS4",0,4061],"135006":["NXpy392-zWI",0,4099],"135007":["wyX-0gP-ILM",2260,4183],"135008":["GOneLNdlEYI",1514,4252],"135009":["LeO2MMzAVbo",0,4380],"135011":["sc6x032Ou5c",1966,4640],"135012":["fMNHyoulC_c",1397,4694],"135013":["piHt05N6zCE",3021,4848],"135014":["zduYjKI1Px4",1621,5102],"135015":["fXmNGIdE-o4",1864,5153],"135016":["dh52QVwslaA",1803,5185],"135017":["6CrSqMZpiBk",0,3412],"135018":["l2WLqHGCve4",0,3306],"135019":["wvkFnyU8fpk",0,3191],"135020":["NgljDlh3tQU",0,2976],"135021":["Cu4dmYhSVSU",0,3145],"136001":["LeO2MMzAVbo",0,4380],"136002":["wyX-0gP-ILM",2260,4183],"136004":["VJP343CQKNE",0,3496],"136006":["Fm5a6guO46c",0,1929],"136007":["akipTMCKAtY",0,1930],"136008":["KKinAN3jOQw",0,1973],"136009":["4D8J36Sel9M",0,2937],"136010":["e29OuWoF4Sg",0,3279],"136011":["wRggmwrU0oo",0,3367],"136013":["sc6x032Ou5c",1966,4640],"136015":["etjD3zoG_lc",0,3031],"137001":["O9dhpxkN5rM",0,3376],"137002":["fXmNGIdE-o4",1970,5155],"137003":["GiSv4xRfXPg",0,3203],"137004":["zduYjKI1Px4",1696,5104],"137005":["ECnM5So_QY0",0,2939],"137006":["5HJhr-U0O3U",0,1935],"137007":["UR_1mgs_oB4",0,1937],"137009":["FMm1j7IWkMs",0,2988],"137010":["7rW-BK1g-No",0,3324],"137011":["beAVXjAyO24",0,2200],"137012":["piHt05N6zCE",3180,4849],"137013":["GdHy_Vo94A4",0,2724],"137015":["qLtiDemIj7w",0,4379],"137016":["p_YOqJd82bo",0,1922],"138001":["DVrj-d7QfiY",0,4381],"138002":["6pE6fYzQcjg",0,2928],"138003":["V8DXOla46RM",0,3016],"138004":["fXmNGIdE-o4",2717,5158],"138005":["msPWxT97y6o",0,3311],"138006":["_H0UJAsns9c",0,3368],"138007":["q_rLS8vnUTs",0,3416],"138008":["uMHRHesZLGI",0,3501],"138009":["eH4h_phX9TM",0,3722],"138010":["hXZL_wm0RBQ",0,3723],"138011":["sN_OywDbj5s",0,3933],"138012":["bFQuSCjq0tI",3111,3972],"138013":["xLzxyNslDUM",0,4060],"138014":["UBGAXqq0E3g",0,3272],"138015":["caxdzJhr790",2062,4545],"138016":["RQGbek6q490",0,4101],"139002":["_Mg_B5dF18M",0,3859],"139003":["bFQuSCjq0tI",2906,3969],"139004":["S0exY1DvUbI",0,2925],"139005":["iAjgS8_QAiM",0,2978],"139006":["ztdr19jyYic",0,3499],"139007":["QgLozIPJe2E",0,3315],"139008":["9C5rbCciOiQ",0,4058],"139009":["1sPre2MQ70M",0,4100],"139010":["GOneLNdlEYI",2132,4255],"139011":["6PTK_I0NNZA",0,4382],"139012":["caxdzJhr790",2122,4546],"139013":["fMNHyoulC_c",1750,4701],"139014":["piHt05N6zCE",4118,4851],"139015":["zduYjKI1Px4",2120,5111],"139016":["sc6x032Ou5c",2085,4642],"139017":["dh52QVwslaA",2289,5189],"139018":["fXmNGIdE-o4",2404,5157],"139019":["GOneLNdlEYI",1725,4254],"140002":["lm1q1WJbPnk",0,3478],"140003":["bFQuSCjq0tI",2970,3970],"140004":["YpRdinNtsiI",0,1357],"140005":["czzldLVzs3k",0,4059],"140006":["uy3C4FQPQiw",0,4383],"140007":["wyX-0gP-ILM",2532,4185],"140008":["GOneLNdlEYI",2169,4256],"140009":["caxdzJhr790",2151,4547],"140010":["sc6x032Ou5c",2173,4643],"140011":["fMNHyoulC_c",1785,4702],"140013":["ESHlC2t-P-c",0,1387],"140014":["fXmNGIdE-o4",2777,5159],"140015":["dh52QVwslaA",2448,5190],"140016":["lm1q1WJbPnk",0,3478],"140017":["ljobqDnBwxM",0,3587],"141001":["PbdumuVSVB4",0,3017],"141002":["tQTVstzeUNA",0,2476],"141004":["G5wjBDD-DHg",0,2927],"141005":["UnNKdxNdcjw",0,3724],"141006":["5bkryIfBdU8",0,3590],"141007":["sc6x032Ou5c",2173,4643],"141008":["piHt05N6zCE",4239,4852],"141009":["Gxyf2MIEW8k",0,1948],"141010":["6htKjdlx1Yo",0,1945],"141011":["Qmn0a2MxsT0",0,1946],"141012":["ULj-Wt2xrQE",0,1947],"142001":["TLsLSWynd0A",0,3317],"142002":["wyX-0gP-ILM",3162,4190],"142003":["caxdzJhr790",2333,4549],"142004":["tbmAs6nvvXs",0,3504],"142005":["9rhBEAuxbOg",0,4064],"142006":["piHt05N6zCE",4520,4853],"142007":["8M0DmWUcxSQ",0,3503],"142008":["wyX-0gP-ILM",3217,4191],"142009":["GOneLNdlEYI",2466,4259],"142010":["r6iFnlzVRIs",0,3860],"142011":["Zqkgok9qe2E",0,3725],"142012":["IB2FxLHJzKs",0,3938],"142013":["ZkLcfz6j1uY",0,4102],"142014":["dh52QVwslaA",2660,5192],"142015":["GOneLNdlEYI",2368,4258],"142016":["RIOGp6gxepU",0,4385],"142017":["bFQuSCjq0tI",3251,3973],"142018":["sc6x032Ou5c",2256,4644],"142019":["fMNHyoulC_c",1849,4703],"143001":["XoYGOrytMEc",0,4384],"143002":["sc6x032Ou5c",2387,4645],"143003":["fXmNGIdE-o4",2881,5160],"143004":["dh52QVwslaA",2741,5193],"143005":["pJdUcHafK08",0,3014],"143006":["CLFgQ8MuzJw",0,3153],"143008":["wyX-0gP-ILM",3094,4189],"143009":["dh52QVwslaA",2824,5194],"143010":["FpuKr87j3Ck",0,3862],"143011":["xmtIFhi8NYs",0,3318],"143012":["vDL6EtvLG9k",0,4105],"143013":["zduYjKI1Px4",2188,5112],"143014":["T0pCB1Zw_bU",0,3935],"143015":["bFQuSCjq0tI",3251,3973],"143016":["piHt05N6zCE",4622,4854],"143017":["_I7mKhtFvqc",0,4065],"143018":["pzyMe5a1UJ0",0,3861],"143019":["pO9YDBOIzlc",0,2992],"143020":["okYcTVUp5CY",0,3208],"143021":["8IBfJsbqvi8",0,2942],"144001":["jcZu6x6kAv4",0,2394],"144002":["u_EDu53DZPw",0,4304],"144003":["OfwK6ti5jbI",0,2481],"144004":["CE1s4nG0IYY",0,2675],"144005":["2j6RmBQfdxA",0,2984],"144006":["CyAVB_BeMVc",0,3154],"145001":["RLXntfu6Cow",0,2219],"145002":["tiPiv6nDObM",0,2524],"145003":["iY8M-Wwusk0",0,3071],"145004":["-eoM6TBvUTw",0,3199],"145005":["oEzdb7ZRG-g",0,3595],"145006":["iRnMoqNsj2A",0,3161],"145007":["MuW9LRV4u00",0,4386],"145008":["E-vIeCCQecQ",0,2203],"145009":["huEsS932VVc",0,3283],"146001":["ZYcl_rvkShI",0,1326],"146003":["1oFaGDmjU5w",0,2930],"146004":["M8hx1rdO4mA",0,2676],"146005":["tOopHYvd2Bc",0,2791],"146006":["SrgvPLrOiw8",0,3020],"146007":["AkflB182A8U",0,2624],"146008":["PMAPSSTwgz8",0,1564],"147002":["H-dfjgcXMrE",0,4387],"147004":["qrjKPUp45qI",0,3072],"147005":["48cw3TFVIaI",0,3155],"147006":["Vsjq8yXL0Ik",0,3599],"147008":["E5yOp4A12Pw",0,3273],"147009":["qyrjJ1OGk1Q",0,2488],"147010":["5Q98VDFxcb4",0,1986],"147011":["KiQvzZj-FGo",0,3598],"148001":["P_5C2D-ZuyY",0,2627],"148002":["uCZ32RhZ83k",0,2985],"148003":["2rKKxEG1n3U",0,3023],"148004":["K1WEibnCoiw",0,3156],"148005":["7VYwFQD3ok4",0,2938],"148006":["gUjxANxPh7Y",0,3028],"148007":["jN3W1to1lj0",0,3162],"148010":["KN9Gi7VWoQs",0,3512],"148011":["uU0r7KaHpWM",0,4305],"148012":["ciggFWd0zSQ",0,4388],"148014":["LVMtPLkL3II",0,3602],"148015":["cbg1tCQ1dhs",0,2635],"148016":["_EcD3xZiJM4",0,2723],"149001":["de7gpmrfIuk",0,3021],"149002":["Via8b49Mkok",0,3506],"149003":["k8rkgM5pWec",0,4389],"149004":["xunnh6d3YzE",0,1251],"149005":["ez6BEr_BfOA",0,1362],"149006":["3t4FEzp_Hyo",0,3604],"149007":["2_AfdTbAn9M",0,2714],"149008":["HJLO4fxfda0",0,3321],"149009":["M6bMMjtqfwQ",0,3371],"149011":["mtxqW317N9Y",0,3197],"150001":["sc6x032Ou5c",3081,4651],"150003":["z0m76uyTQ4A",0,3866],"150005":["bFQuSCjq0tI",3919,3979],"150007":["-YNH1OQMxtA",0,3941],"150008":["ca_otp6JFQc",0,4390],"150009":["caxdzJhr790",2766,4554]}
@@ -576,7 +618,7 @@ function animationFor(uid){
 }
 function card(i){
 let [title,q]=data[i],d=done.has(i),v=answers[i],ok=v===q.answer,letters=q.letters||'ABCDEF',multi=(q.multi===true||q.answer==='BE'),partial=multi&&v?.length===1
-return '<article><div class="title row" style="justify-content:start"><small>'+q.source+' · '+q.label+'</small><h3>'+title+'</h3></div><p>'+q.prompt+'</p>'+(q.parts?partCards(i,q.parts):q.options.length?'<div class=options>'+q.options.map((o,j)=>'<button class="'+((multi?v?.includes(letters[j]):v===j)?partial?'active':ok?'right':'wrong':'')+'" onclick="pick('+i+','+j+')"><b>'+letters[j]+'.</b>'+o+'</button>').join('')+'</div><output>'+(!v&&multi||v==null?'':partial?'Wybierz drugą odpowiedź.':ok?'Brawo! Poprawna odpowiedź.':'Spróbuj jeszcze raz.')+'</output>':q.uid!==57?'':'<form onsubmit="return checkM(this)"><label class=search>m = <input required name=m aria-label="Wartość m" placeholder="Wpisz wynik"><button>Sprawdź</button></label><output></output></form>')+'<div class=foot><button class="mark '+(d?'done':'')+'" '+(ready?'':'disabled')+' onclick="mark('+i+',this)">'+icon(d?'M4 12l5 5L20 6':'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0')+(d?'Ukończone':'Oznacz jako zrobione')+'</button><details '+(opened.has(i)?'open':'')+' ontoggle="if(this.isConnected) this.open?opened.add('+i+'):opened.delete('+i+')"><summary>Odpowiedź '+icon('M6 9l6 6 6-6')+'</summary><div class=solution><b>'+(multi?q.answer.split('').join(' i '):q.options.length?letters[q.answer]+'. '+q.options[q.answer]:q.uid===57?'m = −5':q.answer)+'</b><br>'+q.explanation+'</div></details></div>'+(!movies[q.uid]?'<button class="watch demo" onclick="animationFor('+q.uid+')">▶ Zobacz animację</button>':'')+(movies[q.uid]?'<button type="button" class="watch" aria-haspopup="dialog" onclick="watchTask('+i+')"><span aria-hidden="true">▶</span>Zobacz rozwiązanie wideo</button>':'')+'</article>'
+return '<article id="task'+i+'" data-task="'+i+'"><div class="title row" style="justify-content:start"><small>'+q.source+' · '+q.label+'</small><h3>'+title+'</h3></div><p>'+q.prompt+'</p>'+(q.parts?partCards(i,q.parts):q.options.length?'<div class=options>'+q.options.map((o,j)=>'<button class="'+((multi?v?.includes(letters[j]):v===j)?partial?'active':ok?'right':'wrong':'')+'" onclick="pick('+i+','+j+')"><b>'+letters[j]+'.</b>'+o+'</button>').join('')+'</div><output>'+(!v&&multi||v==null?'':partial?'Wybierz drugą odpowiedź.':ok?'Brawo! Poprawna odpowiedź.':'Spróbuj jeszcze raz.')+'</output>':q.uid!==57?'':'<form onsubmit="return checkM(this)"><label class=search>m = <input required name=m aria-label="Wartość m" placeholder="Wpisz wynik"><button>Sprawdź</button></label><output></output></form>')+extras(i)+'<div class=foot><button class="mark '+(d?'done':'')+'" '+(ready?'':'disabled')+' onclick="mark('+i+',this)">'+icon(d?'M4 12l5 5L20 6':'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0')+(d?'Ukończone':'Oznacz jako zrobione')+'</button><details '+(opened.has(i)?'open':'')+' ontoggle="if(this.isConnected) this.open?opened.add('+i+'):opened.delete('+i+')"><summary>Odpowiedź '+icon('M6 9l6 6 6-6')+'</summary><div class=solution><b>'+(multi?q.answer.split('').join(' i '):q.options.length?letters[q.answer]+'. '+q.options[q.answer]:q.uid===57?'m = −5':q.answer)+'</b><br>'+q.explanation+'</div></details></div>'+(!movies[q.uid]?'<button class="watch demo" onclick="animationFor('+q.uid+')">▶ Zobacz animację</button>':'')+(movies[q.uid]?'<button type="button" class="watch" aria-haspopup="dialog" onclick="watchTask('+i+')"><span aria-hidden="true">▶</span>Zobacz rozwiązanie wideo</button>':'')+'</article>'
 }
 const loginBtn=document.querySelector('#cloudLogin'), transferBtn=document.querySelector('#transfer')
 let user=null,stop,db,auth,api,version=0,pending=false
@@ -591,6 +633,7 @@ function switchUser(u){
  const v=++version
  stop?.()
  user=u
+ loadBook()
  ready=false
  pending=false
  done.clear()
@@ -654,6 +697,134 @@ function route(){
  else choose(0)
  side.scrollTop=0
 }
+let book={},shelf='',strokes=[],pen=null
+const today=()=>{let d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000}
+const storageKey=()=> 'marintura.v2.'+(user?.uid||'guest')
+function loadBook(){
+ desk.close();padbox.close();memo.value='';strokes=[];repaint();keyCalc('C');shelf=''
+ try{book=JSON.parse(localStorage.getItem(storageKey()))||{}}catch{book={}}
+ book.items??={};book.days??={};book.history??=[]
+}
+function persist(){try{localStorage.setItem(storageKey(),JSON.stringify(book))}catch{msg.textContent='Pamięć lokalna niedostępna. Nowe funkcje działają tylko do odświeżenia.'}}
+const rec=i=>book.items?.[keys[i]]||{}
+function remember(i){if(ready&&book.last!==keys[i]){book.last=keys[i];persist()}}
+function record(i,good){
+ if(!ready)return
+ let r=rec(i),t=today()
+ if(!good){r.bad=true;r.step=0;r.due=t+1}
+ else if(r.bad||!r.due||r.due<=t){
+ r.step=r.bad?1:(r.step||0)+1;r.bad=false;r.due=t+[1,3,7,14][Math.min(3,r.step-1)]
+ }
+ r.day=t;book.days[t]=true;book.items[keys[i]]=r;remember(i);persist()
+}
+function favorite(i){let r=rec(i);r.star=!r.star;book.items[keys[i]]=r;persist();draw()}
+function selfRate(i,g){record(i,g);draw()}
+function extras(i){
+ let r=rec(i)
+ return ready?`<div class="study compact"><button aria-pressed="${!!r.star}" onclick="favorite(${i})">${r.star?'★ W ulubionych':'☆ Ulubione'}</button><button onclick="selfRate(${i},false)">${r.bad?'↻ W banku błędów':'Do poprawy'}</button><button onclick="selfRate(${i},true)">${r.day===today()&&!r.bad?'✓ Umiem':'Umiem'}</button><button onclick="padbox.showModal()">Pomoce</button></div>`:''
+}
+const groups={fav:'★ Ulubione',bad:'Bank błędów',due:'Powtórki'}
+function matches(i,k){let r=rec(i);return k==='fav'?r.star:k==='bad'?r.bad:r.due<=today()}
+function bar(){
+ if(!ready){workbar.innerHTML='';return}
+ let t=today(),n=0;if(!book.days[t])t--;while(book.days[t--])n++
+ workbar.innerHTML=`<button class=go onclick="jumpTo(keys.indexOf(book.last))">${keys.includes(book.last)?'Kontynuuj':'Zacznij naukę'} →</button><button onclick="plan()">Plan dnia · seria ${n} dni</button><button onclick="examHome()">Próbna matura</button><button onclick="padbox.showModal()">Pomoce</button>`+Object.entries(groups).map(([k,v])=>`<button class="${shelf===k?'active':''}" onclick="collection('${k}')">${v} · ${ids.filter(i=>matches(i,k)).length}</button>`).join('')+`<button onclick="randomTask()">Losuj zadanie</button>`
+}
+function collection(k){shelf=shelf===k?'':k;query.value=selectedLesson='';filter=0;draw();panel.scrollTop=0}
+function jumpTo(i){
+ if(i<0)i=ids.find(x=>!done.has(x))??0
+ desk.close();history.replaceState(null,'',examIds.includes(i)?'#pewniaki':'#lekcje');route();lesson(lessons.indexOf(data[i][0]));remember(i);bar()
+ document.getElementById('task'+i)?.scrollIntoView({block:'start'})
+}
+function randomTask(){let arr=Array.from(list.querySelectorAll('article[data-task]'),a=>+a.dataset.task);if(arr.length)jumpTo(arr[Math.floor(Math.random()*arr.length)]);else alert('Zmień filtr, aby wylosować zadanie.')}
+function modal(title,html){deskTitle.textContent=title;deskBody.innerHTML=html;if(!desk.open)desk.showModal();desk.scrollTop=0}
+function taskName(i){let [s,q]=data[i];return s+' · '+q.source+' '+q.label}
+function plan(){
+ let t=today(),target=book.target||5,completed=ids.filter(i=>rec(i).day===t).length
+ let pool=ids.filter(i=>rec(i).day!==t&&(matches(i,'due')||(!done.has(i)&&!rec(i).due)))
+ let priority=i=>matches(i,'due')?(rec(i).bad?0:1):2
+ pool.sort((i,j)=>priority(i)-priority(j)||(rec(i).due||0)-(rec(j).due||0))
+ modal('Twój plan na dziś',`<div class=box>Przećwiczone zadania <b>${completed} / ${target}</b><i><b style="width:${Math.min(100,completed*100/target)}%"></b></i></div><label>Dzienny cel <select onchange="book.target=+this.value;persist();plan()">${[3,5,10,15,20].map(v=>`<option ${v===target?'selected':''}>${v}</option>`).join('')}</select></label><p class=hint>Najpierw zaległe powtórki, potem nowe zadania. Po poprawnych odpowiedziach przerwy wynoszą 1, 3, 7 i 14 dni. Po błędzie wracasz do zadania jutro. Zadania otwarte oceń przyciskiem „Umiem” lub „Do poprawy”.</p>`+(completed>=target?'Cel osiągnięty!':pool.slice(0,target-completed).map(i=>`<button class=item onclick="jumpTo(${i})">${taskName(i)} <b>${priority(i)<2?'Powtórz':'Rozwiąż'} →</b></button>`).join('')||'Na dziś wszystko gotowe.')+'<p class=hint>Plan, seria, ulubione, błędy i arkusze zapisują się w tej przeglądarce osobno dla każdego profilu.</p>')
+}
+let val='0',acc=null,op='',fresh=true
+function keyCalc(k){
+ let x=Number(val)
+ if(k==='C'){val='0';acc=null;op='';fresh=true}
+ else if(!Number.isFinite(x))return
+ else if('0123456789,'.includes(k)){
+ if(fresh){val='0';fresh=false}
+ if(k===','){if(!val.includes('.'))val+='.'}else if(val.length<16)val=val==='0'?k:val+k
+ }else if(k==='⌫'){fresh=false;val=val.slice(0,-1)||'0';if(val==='-')val='0'}
+ else if(k==='√'||k==='±'||k==='%'){val=String(k==='√'?Math.sqrt(x):k==='±'?-x:x/100);fresh=!op}
+ else{
+ if(op&&(!fresh||k==='='||acc!==x))x=({'+':acc+x,'−':acc-x,'×':acc*x,'÷':acc/x})[op]
+ val=String(+x.toPrecision(14));acc=x;op=k==='='?'':k;fresh=true
+ }
+ displayCalc.textContent=Number.isFinite(+val)?(op&&fresh?val+' '+op:val).replace('.',','):'Błąd · C'
+}
+keysCalc.innerHTML=[...'789÷C456×⌫123−√0,±+%','='].map(k=>`<button ${k==='='?'class=go style="grid-column:1/-1"':''} onclick="keyCalc('${k}')">${k}</button>`).join('')
+const brush=sheet.getContext('2d')
+function repaint(){brush.clearRect(0,0,1240,800);brush.strokeStyle='#143952';brush.lineWidth=4;brush.lineCap='round';for(let line of strokes){brush.beginPath();for(let p of line)brush.lineTo(...p);brush.stroke()}}
+sheet.onpointerdown=e=>{pen=e.pointerId;sheet.setPointerCapture(pen);strokes.push([]);sheet.onpointermove(e)}
+sheet.onpointermove=e=>{if(pen!==e.pointerId)return;let r=sheet.getBoundingClientRect();strokes.at(-1)?.push([(e.clientX-r.left)*1240/r.width,(e.clientY-r.top)*800/r.height]);repaint()}
+sheet.onlostpointercapture=()=>pen=null
+function examHome(){
+ let a=book.run
+ modal('Próbna matura',`<p>Losowy arkusz treningowy z różnych działów. To własny zestaw z uproszczoną punktacją, bez oficjalnego przelicznika CKE.</p><div class=box>Zamknięte · 1 pkt, sprawdzane automatycznie.<br>Otwarte · 2 pkt, samodzielna ocena po zakończeniu.<br>Zamknięcie okna nie zatrzymuje czasu.</div>`+(a?`<button class="item go" onclick="paper()">${a.end<=Date.now()?'Oceń arkusz':'Wznów próbę'} · ${a.minutes} min →</button>`:[[180,24,10],[60,8,4],[30,5,2],[15,3,1]].map(([m,c,o])=>`<button class=item onclick="startPaper(${m},${c},${o})"><b>${m} min</b> ${c} zamknięte · ${o} otw. →</button>`).join(''))+'<h3>Ostatnie wyniki</h3>'+ (book.history.map(h=>`<p>${h.date} · ${h.minutes} min · ${h.score}/${h.max} pkt · <b>${h.pct}%</b></p>`).join('')||'Tutaj zobaczysz zakończone próby.'))
+}
+function startPaper(minutes,c,o){
+ function sample(n,closed){
+ let pool=courseIds.filter(i=>{let q=data[i][1];return !q.parts&&q.prompt&&q.answer!=null&&(closed?Number.isInteger(q.answer)&&q.options[q.answer]!=null:!q.options.length&&q.source==='Zbiór'&&q.explanation)})
+ let out=[],used=new Set()
+ while(out.length<n&&pool.length){let j=Math.floor(Math.random()*pool.length),i=pool.splice(j,1)[0];if(!used.has(data[i][0])){out.push(i);used.add(data[i][0])}}
+ return out.map(i=>({uid:keys[i],max:closed?1:2}))
+ }
+ book.run={minutes,end:Date.now()+minutes*60000,pos:0,qs:[...sample(c,true),...sample(o,false)]};paper()
+}
+desk.addEventListener('click',e=>{
+ if(book.run&&document.getElementById('remaining')&&book.run.end<=Date.now()){e.stopImmediatePropagation();grade()}
+},true)
+desk.addEventListener('beforeinput',e=>{if(book.run&&book.run.end<=Date.now()){e.preventDefault();grade()}},true)
+function currentQ(){return book.run.qs[book.run.pos]}
+function paper(pos=book.run.pos){
+ let a=book.run;a.pos=pos;persist()
+ if(a.end<=Date.now())return grade()
+ let v=currentQ(),[title,q]=data[keys.indexOf(v.uid)]
+ modal('Arkusz · '+(pos+1)+' z '+a.qs.length,`<div class="row"><b id=remaining></b><div class=study><button onclick="padbox.showModal()">Pomoce</button><button onclick="currentQ().flag=!currentQ().flag;paper()">${v.flag?'★ Oznaczone':'☆ Wróć później'}</button></div></div><div class=strip>${a.qs.map((w,j)=>`<button class="${j===pos?'on':''} ${w.flag?'flag':''} ${w.val!=null&&w.val!==''?'go':''}" onclick="paper(${j})">${j+1}</button>`).join('')}</div><small>${title} · ${v.max} pkt</small><p>${q.prompt}</p>`+(v.max===1?q.options.map((x,j)=>`<button class="item ${v.val===j?'on':''}" onclick="currentQ().val=${j};paper()">${(q.letters||'ABCDEF')[j]}. ${x}</button>`).join(''):'<textarea id=written maxlength=4000 placeholder="Zapisz rozwiązanie…" oninput="currentQ().val=this.value;persist()"></textarea>')+`<div class=study><button ${pos?'':'disabled'} onclick="paper(${pos-1})">← Wstecz</button>${pos<a.qs.length-1?`<button class=go onclick="paper(${pos+1})">Dalej →</button>`:''}<button onclick="if(confirm('Zakończyć rozwiązywanie i przejść do oceny?')){book.run.end=0;persist();grade()}">Zakończ</button></div>`)
+ if(v.max===2)document.getElementById('written').value=v.val||''
+ updateClock()
+}
+function updateClock(){
+ let el=document.getElementById('remaining')
+ if(!desk.open||!book.run||!el)return
+ let sec=Math.ceil((book.run.end-Date.now())/1000)
+ if(sec<=0){padbox.close();grade();return}
+ el.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')
+}
+setInterval(updateClock,500)
+function grade(){
+ let a=book.run
+ for(let w of a.qs)if(w.max===1)w.score=Number(w.val===data[keys.indexOf(w.uid)][1].answer)
+ let j=a.qs.findIndex(w=>w.score==null)
+ if(j<0)return finishPaper()
+ let w=a.qs[j],q=data[keys.indexOf(w.uid)][1]
+ modal('Samoocena · zadanie '+(j+1),`<p>${q.prompt}</p><b>Twój zapis</b><div class=box style="white-space:pre-wrap" id=myWork></div><b>${q.answer}</b><p>${q.explanation}</p><p>0 – brak poprawnej metody, 1 – częściowe rozwiązanie, 2 – pełne rozwiązanie.</p><div class=study>${[0,1,2].map(n=>`<button onclick="book.run.qs[${j}].score=${n};persist();grade()">${n} pkt</button>`).join('')}</div>`)
+ document.getElementById('myWork').textContent=w.val||'Brak zapisu'
+}
+function finishPaper(){
+ let a=book.run,score=0,max=0,review=''
+ a.qs.forEach((w,j)=>{
+ let i=keys.indexOf(w.uid),q=data[i][1];score+=w.score;max+=w.max
+ if(w.val!=null&&w.val!==''||w.score)record(i,w.score===w.max)
+ else {let r=rec(i);r.bad=true;r.step=0;r.due=today()+1;book.items[w.uid]=r}
+ if(w.score<w.max)review+=`<button class=item onclick="jumpTo(${i})">${j+1}. ${taskName(i)} · ${w.score}/${w.max} pkt →</button>`
+ })
+ let pct=Math.round(score*100/max)
+ book.history.unshift({date:new Date().toLocaleDateString('pl'),score,max,pct,minutes:a.minutes});book.history.length=Math.min(book.history.length,30);delete book.run;persist();draw()
+ modal('Wynik próby',`<div class=box><h2>${pct}% · ${score}/${max} pkt</h2></div>`+(review?'Zadania dodane do banku błędów'+review:'Wszystkie zadania rozwiązane poprawnie!'))
+}
+list.addEventListener('click',e=>{let a=e.target.closest('article[data-task]');if(a)remember(+a.dataset.task)},true)
+
 route()
 window.onhashchange=route
 ;(async()=>{
